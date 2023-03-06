@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+</h:head>
+
+<h:body style="margin-left:50px">
+
+    <h2 align="center">Afisare preturi</h2>
+
+    <h:form>
+        <p:spacer height="50"></p:spacer>
+        <div align="center">
+            <p:outputLabel for="input">Denumire produs cautat:</p:outputLabel>
+            <p:spacer width="10"></p:spacer>
+            <p:inputText id="input" value="#{dataSource.text}"></p:inputText>
+            <p:spacer width="10"></p:spacer>
+            <p:commandButton value="Cauta" actionListener="#{dataSource.reload()}"></p:commandButton>
+        </div>
+        <p:spacer height="100"></p:spacer>
+        <div class="card">
+            <p:dataTable var="product" value="#{dataSource.dataModel}">
+
+                <p:column headerText="Nume scurt furnizor">
+                    <h:outputText value="#{product.furnizor}" />
+                </p:column>
+
+                <p:column headerText="Website">
+                    <a href="#{product.website}">"#{product.denumire}"</a>
+                </p:column>
+
+                <p:column headerText="Denumire produs">
+                    <h:outputText value="#{product.denumire}" />
+                </p:column>
+
+                <p:column headerText="Nume scurt cautare">
+                    <h:outputText value="#{product.cautare}" />
+                </p:column>
+
+                <p:column headerText="Pret standard cu TVA">
+                    <h:outputText value="#{product.pretStandardCuTVA}" />
+                </p:column>
+
+                <p:column headerText="Pret standard fara TVA">
+                    <h:outputText value="#{product.pretStandardFaraTVA}" />
+                </p:column>
+
+                <p:column headerText="Pret cu TVA">
+                    <h:outputText value="#{product.pretCuTVA}" />
+                </p:column>
+
+                <p:column headerText="Pret fara TVA">
+                    <h:outputText value="#{product.pretFaraTVA}" />
+                </p:column>
+
+            </p:dataTable>
+        </div>
+
+    </h:form>
+</h:body>
+</html>

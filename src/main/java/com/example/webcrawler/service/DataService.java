@@ -20,11 +20,12 @@ public class DataService {
         List<BasicProductDataModel> products = new ArrayList<>();
         List<Product> onlineProducts = new ArrayList<>();
 
-        onlineProducts.addAll(DentotalAndDentstore.searchDentotalAndDentstore(input));
-        onlineProducts.addAll(MedidenteximAndDentex.searchMedidentexim(input));
-        onlineProducts.addAll(Sodent.searchSodent(input));
-        onlineProducts.addAll(Doriotdent.searchDoriotdent(input));
-        onlineProducts.addAll(DDI.searchDDI(input));
+        onlineProducts.addAll(DentXYZEngine.searchDentotalAndDentstore(input));
+        onlineProducts.addAll(MediAndDentexEngine.searchMedidentexim(input));
+        onlineProducts.addAll(SodentEngine.searchSodent(input));
+        onlineProducts.addAll(DoriotdentEngine.searchDoriotdent(input));
+        onlineProducts.addAll(DDIEngine.searchDDI(input));
+        onlineProducts.addAll(PokaEngine.searchPoka(input));
 
         for (Product product : onlineProducts) {
             products.add(

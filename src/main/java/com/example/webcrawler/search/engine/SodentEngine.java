@@ -10,9 +10,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sodent {
+public class SodentEngine {
 
-    private Sodent(){}
+    private SodentEngine(){}
 
     public static List<Product> searchSodent(String input) throws IOException {
 

@@ -14,9 +14,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Doriotdent {
+public class DoriotdentEngine {
 
-    private Doriotdent(){}
+    private DoriotdentEngine(){}
 
     public static List<Product> searchDoriotdent(String input) throws IOException {
         List<Product> results = new ArrayList<>();

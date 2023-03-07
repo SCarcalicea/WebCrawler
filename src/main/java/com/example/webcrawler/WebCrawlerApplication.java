@@ -14,9 +14,7 @@ import java.util.Arrays;
 @SpringBootApplication
 public class WebCrawlerApplication {
 
-    public static void main(String[] args) throws IOException {
-        SpringApplication.run(WebCrawlerApplication.class, args);
-    }
+    public static void main(String[] args) throws IOException { SpringApplication.run(WebCrawlerApplication.class, args); }
 
     @Bean
     ServletRegistrationBean jsfServletRegistration (ServletContext servletContext) {

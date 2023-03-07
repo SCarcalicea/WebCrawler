@@ -9,9 +9,9 @@ import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-public class MedidenteximAndDentex {
+public class MediAndDentexEngine {
 
-    private MedidenteximAndDentex(){}
+    private MediAndDentexEngine(){}
 
     public static List<Product> searchMedidentexim(String input) throws IOException {
 

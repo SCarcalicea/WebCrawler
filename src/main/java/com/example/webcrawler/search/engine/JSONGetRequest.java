@@ -5,9 +5,9 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-public class JSONSearchEngine {
+public class JSONGetRequest {
 
-    private JSONSearchEngine(){}
+    private JSONGetRequest(){}
 
     public static InputStream executeGetJSONResponse(String urlString) throws IOException {
         URL url = new URL(urlString);

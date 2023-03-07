@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @SuppressWarnings("ALL")
-public class TerraDent {
+public class TerraEngine {
 
     public static List<Product> searchTerraDent(String input) throws IOException {
 

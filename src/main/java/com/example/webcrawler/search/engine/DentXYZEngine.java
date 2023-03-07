@@ -11,7 +11,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DentotalAndDentstore {
+public class DentXYZEngine {
 
     public static List<Product> searchDentotalAndDentstore(String input) throws IOException {
 

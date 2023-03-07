@@ -11,9 +11,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DDI {
+public class DDIEngine {
 
-    private DDI(){}
+    private DDIEngine(){}
 
     public static List<Product> searchDDI(String input) throws IOException {
 
@@ -21,7 +21,7 @@ public class DDI {
         String urlString = "https://www.ddi.ro/index.php?route=journal2/search&search=" + transformedInput;
 
         ObjectMapper mapper = new ObjectMapper();
-        InputStream jsonResponse = JSONSearchEngine.executeGetJSONResponse(urlString);
+        InputStream jsonResponse = JSONGetRequest.executeGetJSONResponse(urlString);
         DDIPojo pojoResponse = mapper.readValue(jsonResponse, DDIPojo.class);
 
         List<Product> results = new ArrayList<>();

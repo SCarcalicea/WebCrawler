@@ -35,5 +35,5 @@ Optional stuff:
 - Show summary table using: https://www.primefaces.org/showcase-v8/ui/data/datatable/expansion.xhtml
 - Add filtering to table: https://www.primefaces.org/showcase-v8/ui/data/datatable/filter.xhtml
 - Add sorting to table: 
-  - 1. https://www.primefaces.org/showcase-v8/ui/data/datatable/sort.xhtml 
-  - 2. DataService -> Sort the result before sending it to the UI.
+  1. https://www.primefaces.org/showcase-v8/ui/data/datatable/sort.xhtml 
+  2. DataService -> Sort the result before sending it to the UI.

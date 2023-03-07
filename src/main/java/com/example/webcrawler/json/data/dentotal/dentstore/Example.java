@@ -1,4 +1,4 @@
-package com.example.webcrawler.dentstorero;
+package com.example.webcrawler.json.data.dentotal.dentstore;
 
 import java.util.LinkedHashMap;
 import java.util.List;

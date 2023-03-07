@@ -7,13 +7,12 @@ import org.springframework.context.annotation.Bean;
 
 import javax.faces.webapp.FacesServlet;
 import javax.servlet.ServletContext;
-import java.io.IOException;
 import java.util.Arrays;
 
 @SpringBootApplication
 public class WebCrawlerApplication {
 
-    public static void main(String[] args) throws IOException {
+    public static void main(String[] args) {
         SpringApplication.run(WebCrawlerApplication.class, args);
     }
 

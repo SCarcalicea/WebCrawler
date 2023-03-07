@@ -1,4 +1,4 @@
-package com.example.webcrawler;
+package com.example.webcrawler.service;
 
 import lombok.Builder;
 
@@ -68,11 +68,14 @@ public class BasicProductDataModel {
         if (price.contains("lei")) {
             return price.substring(0, price.indexOf("lei")).trim();
         }
+        if (price.contains("Lei")) {
+            return price.substring(0, price.indexOf("Lei")).trim();
+        }
         return price;
     }
 
     private String substractTVA(String price) {
-        Double priceVal = Double.valueOf(validatePrice(formatPrice(price)));
+        double priceVal = Double.parseDouble(validatePrice(formatPrice(price)));
         DecimalFormat numberFormatter = new DecimalFormat("#.00");
         return String.valueOf(numberFormatter.format(priceVal * 0.81));
     }

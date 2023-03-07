@@ -1,4 +1,4 @@
-package com.example.webcrawler.dentstorero;
+package com.example.webcrawler.json.data.dentotal.dentstore;
 
 import com.fasterxml.jackson.annotation.*;
 

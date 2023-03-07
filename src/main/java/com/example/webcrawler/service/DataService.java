@@ -1,6 +1,7 @@
-package com.example.webcrawler;
+package com.example.webcrawler.service;
 
-import com.example.webcrawler.dentstorero.Product;
+import com.example.webcrawler.json.data.dentotal.dentstore.Product;
+import com.example.webcrawler.search.engine.*;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
@@ -17,10 +18,13 @@ public class DataService {
         }
 
         List<BasicProductDataModel> products = new ArrayList<>();
-        List<Product> onlineProducts = WebService.searchDentotalAndDentstore(input);
-        onlineProducts.addAll(WebService.searchMedidentexim(input));
-//        onlineProducts.addAll(WebService.searchSodent(input));
-//        onlineProducts.addAll(WebService.searchDoriotdent(input));
+        List<Product> onlineProducts = new ArrayList<>();
+
+        onlineProducts.addAll(DentotalAndDentstore.searchDentotalAndDentstore(input));
+        onlineProducts.addAll(MedidenteximAndDentex.searchMedidentexim(input));
+        onlineProducts.addAll(Sodent.searchSodent(input));
+        onlineProducts.addAll(Doriotdent.searchDoriotdent(input));
+        onlineProducts.addAll(DDI.searchDDI(input));
 
         for (Product product : onlineProducts) {
             products.add(

@@ -1,5 +1,6 @@
 package com.example.webcrawler.service;
 
+import com.example.webcrawler.search.engine.Util;
 import lombok.Builder;
 
 import java.text.DecimalFormat;
@@ -15,6 +16,7 @@ public class BasicProductDataModel {
     private String pretStandardFaraTVA;
     private String pretCuTVA; // Cu TVA
     private String pretFaraTVA;
+    private boolean cheapest;
 
     public String getFurnizor() {
         return formatLink(furnizor);
@@ -64,6 +66,10 @@ public class BasicProductDataModel {
 
     public void setPretFaraTVA(String pretFaraTVA) { this.pretFaraTVA = pretFaraTVA; }
 
+    public boolean isCheapest() { return cheapest; }
+
+    public void setCheapest(boolean cheapest) { this.cheapest = cheapest; }
+
     private String formatPrice(String price) {
         if (price.contains("lei")) {
             return price.substring(0, price.indexOf("lei")).trim();
@@ -75,23 +81,9 @@ public class BasicProductDataModel {
     }
 
     private String substractTVA(String price) {
-        double priceVal = Double.parseDouble(validatePrice(formatPrice(price)));
+        double priceVal = Double.parseDouble(Util.validatePrice(formatPrice(price)));
         DecimalFormat numberFormatter = new DecimalFormat("#.00");
         return String.valueOf(numberFormatter.format(priceVal * 0.81));
-    }
-
-    private String validatePrice(String price) {
-        String valid = price.trim();
-        if (price.contains(".")) {
-            valid = valid.replace(".", "");
-        }
-        if (price.contains(",")) {
-            valid = valid.replace(",", ".");
-        }
-        if (price.contains(" ")) {
-            valid = valid.replace(" ", "");
-        }
-        return valid;
     }
 
     private String formatLink(String input) {

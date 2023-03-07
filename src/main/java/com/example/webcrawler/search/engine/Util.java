@@ -32,4 +32,18 @@ public class Util {
 
         return con.getResponseCode();
     }
+
+    public static String validatePrice(String price) {
+        String valid = price.trim();
+        if (price.contains(".")) {
+            valid = valid.replace(".", "");
+        }
+        if (price.contains(",")) {
+            valid = valid.replace(",", ".");
+        }
+        if (price.contains(" ")) {
+            valid = valid.replace(" ", "");
+        }
+        return valid;
+    }
 }

@@ -7,6 +7,13 @@
       xmlns:ui="http://java.sun.com/jsf/facelets">
 
 <h:head>
+    <style type="text/css">
+        .cheap {
+            background-color: #fca752 !important;
+            background-image: none !important;
+            color: #000000 !important;
+        }
+    </style>
 </h:head>
 
 <h:body style="margin-left:50px">
@@ -24,7 +31,7 @@
         </div>
         <p:spacer height="100"></p:spacer>
         <div class="card">
-            <p:dataTable var="product" value="#{dataSource.dataModel}">
+            <p:dataTable var="product" value="#{dataSource.dataModel}" rowStyleClass="#{product.cheapest ? 'cheap' : null }">
 
                 <p:column headerText="Nume scurt furnizor">
                     <h:outputText value="#{product.furnizor}" />

@@ -13,36 +13,40 @@ import java.util.List;
 
 public class DentXYZEngine {
 
-    public static List<Product> searchDentotalAndDentstore(String input) throws IOException {
+    public static List<Product> searchDentotal(String input) throws IOException {
+        return searchDentotalAndDentstore(input, "https://www.dentotal.ro/jolisearch?s=");
+    }
+
+    public static List<Product> searchDentstore(String input) throws IOException {
+        return searchDentotalAndDentstore(input, "https://www.dentstore.ro/jolisearch?s=");
+    }
+
+    private static List<Product> searchDentotalAndDentstore(String input, String urlString) throws IOException {
 
         String transformedInput = Util.replaceSpaceWithPlus(input);
 
         List<Product> results = new ArrayList<>();
-        List<URL> urls = new ArrayList<>();
-        urls.add(new URL("https://www.dentotal.ro/jolisearch?s=" + transformedInput));
-        urls.add(new URL("https://www.dentstore.ro/jolisearch?s=" + transformedInput));
+        URL url = new URL(urlString + transformedInput);
+        try {
+            HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
-        for (URL url : urls) {
-            try {
-                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+            connection.setRequestProperty("accept", "application/json");
 
-                connection.setRequestProperty("accept", "application/json");
+            InputStream responseStream = connection.getInputStream();
 
-                InputStream responseStream = connection.getInputStream();
+            ObjectMapper mapper = new ObjectMapper();
+            DentPojo result = mapper.readValue(responseStream, DentPojo.class);
 
-                ObjectMapper mapper = new ObjectMapper();
-                DentPojo result = mapper.readValue(responseStream, DentPojo.class);
-
-                if(result.getProducts().size() == 0) {
-                    results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));
-                } else {
-                    results.addAll(result.getProducts());
-                    // TODO - Add information about the price before the discount.
-                }
-            } catch (Exception e) {
+            if(result.getProducts().size() == 0) {
                 results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));
+            } else {
+                results.addAll(result.getProducts());
+                // TODO - Add information about the price before the discount.
             }
+        } catch (Exception e) {
+            results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));
         }
+
         return results;
     }
 

@@ -5,7 +5,6 @@ import com.example.webcrawler.json.data.dentotal.dentstore.Product;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
@@ -18,25 +17,14 @@ public class Sodent {
     public static List<Product> searchSodent(String input) throws IOException {
 
         List<Product> results = new ArrayList<>();
-        String transformedInput = input.replaceAll(" ", "+");
+        String transformedInput = Util.replaceSpaceWithPlus(input);
         URL url = new URL("https://www.sodent.ro/autosuggest.php");
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("POST");
 
         String POST_PARAMS = "queryString=" + transformedInput;
 
-        // For POST only - START
-        con.setDoOutput(true);
-        OutputStream os = con.getOutputStream();
-        os.write(POST_PARAMS.getBytes());
-        os.flush();
-        os.close();
-        // For POST only - END
-
-        int responseCode = con.getResponseCode();
-        System.out.println("POST Response Code :: " + responseCode);
-
-        if (responseCode == HttpURLConnection.HTTP_OK) { //success
+        if (Util.getResponseCode(con, POST_PARAMS) == HttpURLConnection.HTTP_OK) {
             BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
             String inputLine;
             StringBuilder response = new StringBuilder();

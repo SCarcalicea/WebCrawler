@@ -2,13 +2,16 @@ package com.example.webcrawler.search.engine;
 
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
 
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
 import java.net.URL;
 
 public class Util {
 
     private Util(){}
 
-    public static Product createProduct(URL url, String name, String price) {
+    static Product createProduct(URL url, String name, String price) {
         Product newProduct = new Product();
         newProduct.setLink(url.toString());
         newProduct.setLinkRewrite(name);
@@ -16,4 +19,17 @@ public class Util {
         return newProduct;
     }
 
+    static String replaceSpaceWithPlus(String input) {
+        return input.replaceAll(" ", "+");
+    }
+
+    static int getResponseCode(HttpURLConnection con, String POST_PARAMS) throws IOException {
+        con.setDoOutput(true);
+        OutputStream os = con.getOutputStream();
+        os.write(POST_PARAMS.getBytes());
+        os.flush();
+        os.close();
+
+        return con.getResponseCode();
+    }
 }

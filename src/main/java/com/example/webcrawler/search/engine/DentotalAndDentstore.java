@@ -15,7 +15,7 @@ public class DentotalAndDentstore {
 
     public static List<Product> searchDentotalAndDentstore(String input) throws IOException {
 
-        String transformedInput = input.replaceAll(" ", "+");
+        String transformedInput = Util.replaceSpaceWithPlus(input);
 
         List<Product> results = new ArrayList<>();
         List<URL> urls = new ArrayList<>();

@@ -5,6 +5,7 @@ import lombok.Builder;
 
 import java.text.DecimalFormat;
 
+@SuppressWarnings("ALL")
 @Builder
 public class BasicProductDataModel {
 

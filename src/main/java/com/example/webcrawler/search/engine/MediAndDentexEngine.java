@@ -36,6 +36,11 @@ public class MediAndDentexEngine {
                 break;
             }
         }
+
+        if (lastEntry == null) {
+            return new ArrayList<>();
+        }
+
         return searchMedidenteximAndDentex(lastEntry);
     }
 

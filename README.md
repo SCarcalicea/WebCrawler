@@ -6,10 +6,7 @@ Websites to be added:
   - https://www.plurifarmdent.ro/
   - https://www.nastimed.ro/
   - https://www.tehnicaldent.ro/ (Way to many products)
-- Simple JSON:
-  - https://www.ddi.ro/
-  - https://www.terradent.ro/
-  - https://www.poka.ro/
+ 
 
 Already integrated:
 - https://www.dentotal.ro/jolisearch?s=filtek+supreme
@@ -18,13 +15,16 @@ Already integrated:
 - https://www.sodent.ro/cauta?search=filtek+supreme
 - https://www.doriotdent.ro/
 - https://www.dentex.ro/
+- https://www.ddi.ro/
+- https://www.terradent.ro/ (JSON conversion not working)
+- https://www.poka.ro/
 
 TODO (Ordered by priority):
-- Refactor the files, organize in packages.
-- Split the DataService into multiple services.
-- Integrate Simple JSON first. (FVP DONE)
+- Refactor the files, organize in packages. (DONE)
+- Split the WebService into multiple services. (DONE)
+- Integrate Simple JSON first. (FVP) (DONE) 
 - PHASE II can be started after this step:
-  - lowest price with colour for each provider;
+  - lowest price with colour for each provider; (DONE)
   - export to xml;
   - run in background with input list;
   - small tweaks to UI.
@@ -32,3 +32,4 @@ TODO (Ordered by priority):
 Optional stuff:
 - Integrate complicated ones.
 - Add information about the price before the discount. If possible.
+- Show summary table using: https://www.primefaces.org/showcase-v8/ui/data/datatable/expansion.xhtml

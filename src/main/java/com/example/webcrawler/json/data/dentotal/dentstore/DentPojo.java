@@ -17,7 +17,7 @@ import com.fasterxml.jackson.annotation.JsonPropertyOrder;
         "products"
 })
 @Generated("jsonschema2pojo")
-public class Example {
+public class DentPojo {
 
     @JsonProperty("use_rendered_products")
     private Boolean useRenderedProducts;

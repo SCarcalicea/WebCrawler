@@ -1,6 +1,6 @@
 package com.example.webcrawler.search.engine;
 
-import com.example.webcrawler.json.data.dentotal.dentstore.Example;
+import com.example.webcrawler.json.data.dentotal.dentstore.DentPojo;
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -31,7 +31,7 @@ public class DentotalAndDentstore {
                 InputStream responseStream = connection.getInputStream();
 
                 ObjectMapper mapper = new ObjectMapper();
-                Example result = mapper.readValue(responseStream, Example.class);
+                DentPojo result = mapper.readValue(responseStream, DentPojo.class);
 
                 if(result.getProducts().size() == 0) {
                     results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));

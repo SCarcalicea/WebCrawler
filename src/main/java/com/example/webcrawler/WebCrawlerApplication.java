@@ -9,6 +9,7 @@ import javax.faces.webapp.FacesServlet;
 import javax.servlet.ServletContext;
 import java.util.Arrays;
 
+@SuppressWarnings("ALL")
 @SpringBootApplication
 public class WebCrawlerApplication {
 

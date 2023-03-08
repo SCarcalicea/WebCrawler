@@ -33,9 +33,24 @@ public class ExportToExcel {
             sheet.autoSizeColumn(6, true);
             sheet.autoSizeColumn(7, true);
 
-            FileOutputStream outputStream = new FileOutputStream(fullPath == null ? "temp.xlsx" : fullPath);
+            if (fullPath == null || fullPath.isEmpty()) {
+                fullPath = "temp.xlsx";
+            }
+
+            if (!fullPath.endsWith(".xlsx")) {
+                fullPath = fullPath + "\\temp.xlsx";
+            }
+
+            FileOutputStream outputStream = new FileOutputStream(fullPath);
             workbook.write(outputStream);
-            workbook.close();
+            try {
+                workbook.close();
+                outputStream.close();
+            } catch (Exception e) {
+                workbook.close();
+                outputStream.close();
+            }
+
         } catch (Exception e) {
             return false;
         }

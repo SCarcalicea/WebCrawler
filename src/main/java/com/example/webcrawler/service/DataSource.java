@@ -12,6 +12,7 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -35,13 +36,23 @@ public class DataSource {
     public void reload() throws IOException {
         dataModel = dataService.getBasicProductList(getText());
         Util.sortByPrice(dataModel);
+        redirect();
+    }
 
-        ExternalContext ec = FacesContext.getCurrentInstance().getExternalContext();
-        ec.redirect(((HttpServletRequest) ec.getRequest()).getRequestURI());
+    public void reset() throws IOException {
+        dataModel = new ArrayList<>();
+        text = null;
+        fullPath = null;
+        redirect();
     }
 
     public void exportToExcel() {
         ExportToExcel.exportToExcel(dataModel, fullPath);
+    }
+
+    private static void redirect() throws IOException {
+        ExternalContext ec = FacesContext.getCurrentInstance().getExternalContext();
+        ec.redirect(((HttpServletRequest) ec.getRequest()).getRequestURI());
     }
 
     public List<BasicProductDataModel> getDataModel() {

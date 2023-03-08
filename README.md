@@ -26,8 +26,22 @@ TODO (Ordered by priority):
 - PHASE II can be started after this step:
   - lowest price with colour for each provider; (DONE)
   - export to xml; (DONE)
+  - small tweaks to UI; (DONE)
+  - validate export, display message if successful or error;
   - run in background with input list;
-  - small tweaks to UI.
+  - selective search.
+
+Make sure that resources are properly closed:
+- DentXYZEngine
+- DDIEngine
+- DoritodentEngine
+- JSONGetRequest
+- MediAndDentexEngine
+- PokaEngine
+- SodentEngine
+- TerraEngine
+- Util
+- DataService
 
 Optional stuff:
 - Integrate complicated ones.

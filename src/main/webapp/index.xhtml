@@ -30,11 +30,17 @@
 
         <p:spacer height="50"></p:spacer>
         <div align="center">
+            <p:outputLabel for="filePath">Setare locatie fisier salvat:</p:outputLabel>
+            <p:spacer width="10"></p:spacer>
+            <p:inputText id="filePath" value="#{dataSource.fullPath}" disabled="#{dataSource.dataModel.size() == 0}"></p:inputText>
+            <p:spacer width="10"></p:spacer>
             <p:outputLabel for="input">Denumire produs cautat:</p:outputLabel>
             <p:spacer width="10"></p:spacer>
-            <p:inputText id="input" value="#{dataSource.text}"></p:inputText>
+            <p:inputText id="input" value="#{dataSource.text}" disabled="#{dataSource.dataModel.size() > 0}"></p:inputText>
             <p:spacer width="10"></p:spacer>
-            <p:commandButton value="Cauta" actionListener="#{dataSource.reload()}"></p:commandButton>
+            <p:commandButton value="Cauta" actionListener="#{dataSource.reload()}" disabled="#{dataSource.dataModel.size() > 0}"></p:commandButton>
+            <p:spacer width="10"></p:spacer>
+            <p:commandButton value="Reseteaza" actionListener="#{dataSource.reset()}" disabled="#{dataSource.dataModel.size() == 0}"></p:commandButton>
             <p:spacer width="10"></p:spacer>
             <p:commandButton value="Salveaza" disabled="#{dataSource.dataModel.size() == 0}">
                 <p:confirm header="Salveaza cautarea" message="Salveaza ca si Excel?" icon="pi pi-exclamation-triangle" />

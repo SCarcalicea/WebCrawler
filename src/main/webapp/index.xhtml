@@ -30,6 +30,23 @@
 
         <p:spacer height="50"></p:spacer>
         <div align="center">
+
+            <p:outputLabel for="multiple" value="Alegere furnizori:" />
+            <p:spacer width="10"></p:spacer>
+            <p:selectCheckboxMenu id="multiple" value="#{dataSource.selectedProviders}" label="Furnizori" multiple="true"
+                                  filter="true" filterMatchMode="startsWith" panelStyle="width:350px" >
+                <f:selectItems value="#{dataSource.providers}" />
+            </p:selectCheckboxMenu>
+
+            <p:spacer width="20"></p:spacer>
+            <p:outputLabel for="fileUpload" value="Incarca fisier furnizori" />
+            <p:spacer width="10"></p:spacer>
+            <p:fileUpload id="fileUpload" value="#{dataSource.file}" auto="true" mode="simple" skinSimple="true"/>
+            <br />
+
+        </div>
+        <p:spacer height="20"></p:spacer>
+        <div align="center">
             <p:outputLabel for="filePath">Setare locatie fisier salvat:</p:outputLabel>
             <p:spacer width="10"></p:spacer>
             <p:inputText id="filePath" value="#{dataSource.fullPath}" disabled="#{dataSource.dataModel.size() == 0}"></p:inputText>

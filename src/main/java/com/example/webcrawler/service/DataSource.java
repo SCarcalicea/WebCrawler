@@ -1,5 +1,7 @@
 package com.example.webcrawler.service;
 
+import com.example.webcrawler.export.ExportToExcel;
+import com.example.webcrawler.search.engine.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -22,16 +24,24 @@ public class DataSource {
 
     private String text;
 
+    private String fullPath;
+
     @PostConstruct
     public void init() throws IOException {
         dataModel = dataService.getBasicProductList(getText());
+        Util.sortByPrice(dataModel);
     }
 
     public void reload() throws IOException {
         dataModel = dataService.getBasicProductList(getText());
+        Util.sortByPrice(dataModel);
 
         ExternalContext ec = FacesContext.getCurrentInstance().getExternalContext();
         ec.redirect(((HttpServletRequest) ec.getRequest()).getRequestURI());
+    }
+
+    public void exportToExcel() {
+        ExportToExcel.exportToExcel(dataModel, fullPath);
     }
 
     public List<BasicProductDataModel> getDataModel() {
@@ -45,4 +55,9 @@ public class DataSource {
     public void setText(String text) {
         this.text = text;
     }
+
+    public String getFullPath() { return fullPath; }
+
+    public void setFullPath(String fullPath) { this.fullPath = fullPath; }
+
 }

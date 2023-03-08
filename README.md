@@ -25,7 +25,7 @@ TODO (Ordered by priority):
 - Integrate Simple JSON first. (FVP) (DONE) 
 - PHASE II can be started after this step:
   - lowest price with colour for each provider; (DONE)
-  - export to xml;
+  - export to xml; (DONE)
   - run in background with input list;
   - small tweaks to UI.
 

@@ -4,7 +4,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:h="http://java.sun.com/jsf/html"
       xmlns:p="http://primefaces.org/ui"
-      xmlns:ui="http://java.sun.com/jsf/facelets">
+      xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:f="http://java.sun.com/jsf/core">
 
 <h:head>
     <style type="text/css">
@@ -21,6 +21,13 @@
     <h2 align="center">Afisare preturi</h2>
 
     <h:form>
+
+        <p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+
+        <p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+            <h:outputText value="Se incarca..." />
+        </p:dialog>
+
         <p:spacer height="50"></p:spacer>
         <div align="center">
             <p:outputLabel for="input">Denumire produs cautat:</p:outputLabel>
@@ -28,6 +35,16 @@
             <p:inputText id="input" value="#{dataSource.text}"></p:inputText>
             <p:spacer width="10"></p:spacer>
             <p:commandButton value="Cauta" actionListener="#{dataSource.reload()}"></p:commandButton>
+            <p:spacer width="10"></p:spacer>
+            <p:commandButton value="Salveaza" disabled="#{dataSource.dataModel.size() == 0}">
+                <p:confirm header="Salveaza cautarea" message="Salveaza ca si Excel?" icon="pi pi-exclamation-triangle" />
+            </p:commandButton>
+
+            <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                <p:commandButton value="DA" actionListener="#{dataSource.exportToExcel()}" styleClass="ui-confirmdialog-yes" icon="pi pi-check" />
+                <p:commandButton value="NU" type="button" styleClass="ui-confirmdialog-no" icon="pi pi-times" />
+            </p:confirmDialog>
+
         </div>
         <p:spacer height="100"></p:spacer>
         <div class="card">

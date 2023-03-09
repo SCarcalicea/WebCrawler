@@ -2,8 +2,6 @@ package com.example.webcrawler.service;
 
 import com.example.webcrawler.export.ExportToExcel;
 import com.example.webcrawler.search.engine.Util;
-import org.primefaces.event.FileUploadEvent;
-import org.primefaces.model.file.UploadedFile;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -14,12 +12,10 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.LineNumberReader;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.StringTokenizer;
 
 @Component
 @ManagedBean
@@ -31,13 +27,13 @@ public class DataSource {
 
     private String text;
 
+    private String textArea;
+
     private String fullPath;
 
     private List<String> providers;
 
     private String[] selectedProviders;
-
-    private UploadedFile file;
 
     @PostConstruct
     public void init() throws IOException {
@@ -51,27 +47,39 @@ public class DataSource {
         providers.add("DDI");
         providers.add("Poka");
 
-        dataModel = dataService.getBasicProductList(processFile(), selectedProviders);
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         Util.sortByPrice(dataModel);
+    }
+
+    public boolean disableSearchFields() {
+        return selectedProviders == null || selectedProviders.length == 0;
+    }
+
+    public boolean disableSearchField() {
+        return (selectedProviders == null || selectedProviders.length == 0)
+                || dataModel.size() > 0;
     }
 
     public void reload() throws IOException {
         if (selectedProviders == null || selectedProviders.length == 0) return;
 
-        dataModel = dataService.getBasicProductList(processFile(), selectedProviders);
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         Util.sortByPrice(dataModel);
-        redirect();
     }
 
     public void reset() throws IOException {
         dataModel = new ArrayList<>();
         selectedProviders = new String[]{};
         text = null;
-        fullPath = null;
         redirect();
     }
 
     public void exportToExcel() {
+        ExportToExcel.exportToExcel(dataModel, fullPath);
+    }
+
+    public void exportToExcelMultiple() throws IOException {
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         ExportToExcel.exportToExcel(dataModel, fullPath);
     }
 
@@ -80,29 +88,20 @@ public class DataSource {
         ec.redirect(((HttpServletRequest) ec.getRequest()).getRequestURI());
     }
 
-    private List<String> processFile() {
+    private List<String> processInput() {
+
         List<String> searchFor = new ArrayList<>();
-        if (file != null) {
-            try(
-                    InputStream is = file.getInputStream();
-                    InputStreamReader isr = new InputStreamReader(is);
-                    LineNumberReader fileLines = new LineNumberReader(isr)
-                    ) {
-                searchFor.addAll(fileLines.lines().collect(Collectors.toList()));
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+        if (textArea != null && !textArea.equals("")) {
+            StringTokenizer tokenizer = new StringTokenizer(textArea, System.lineSeparator());
+            while(tokenizer.hasMoreElements()) {
+                searchFor.add(tokenizer.nextToken());
             }
         }
 
         if (text != null && !text.equals("")) {
             searchFor.add(text);
         }
-
         return searchFor;
-    }
-
-    public void handleFileUpload(FileUploadEvent event) {
-        setFile(event.getFile());
     }
 
     public List<BasicProductDataModel> getDataModel() { return dataModel; }
@@ -125,7 +124,8 @@ public class DataSource {
 
     public void setSelectedProviders(String[] selectedProviders) { this.selectedProviders = selectedProviders; }
 
-    public UploadedFile getFile() { return file; }
+    public String getTextArea() { return textArea; }
 
-    public void setFile(UploadedFile file) { this.file = file; }
+    public void setTextArea(String textArea) { this.textArea = textArea; }
+
 }

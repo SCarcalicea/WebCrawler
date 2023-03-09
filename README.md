@@ -27,11 +27,10 @@ TODO (Ordered by priority):
   - lowest price with colour for each provider; (DONE)
   - export to xml; (DONE)
   - small tweaks to UI; (DONE)
-  - validate export, display message if successful or error;
-  - run in background with input list;
-  - selective search.
+  - validate export, display message if successful or error; (DONE)
+  - selective search. (DONE)
 
-Make sure that resources are properly closed:
+Make sure that resources are properly closed: (Not Fixed Yet)
 - DentXYZEngine
 - DDIEngine
 - DoritodentEngine

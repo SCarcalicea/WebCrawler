@@ -77,4 +77,12 @@ public class Util {
             }
         }
     }
+
+    static String convertRonToLeu(String price) {
+        if (price.contains("RON") || price.contains("ron") || price.contains("Ron")) {
+            return price.trim().substring(0, price.length() - 3) + "lei";
+        } else {
+            return price;
+        }
+    }
 }

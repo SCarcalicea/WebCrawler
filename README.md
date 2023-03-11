@@ -15,8 +15,6 @@ Already integrated:
 - https://www.dentex.ro/
 - https://www.ddi.ro/
 - https://www.poka.ro/
-
-TODO:
 - https://www.terradent.ro/
 - https://www.tehnicaldent.ro/
 

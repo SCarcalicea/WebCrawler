@@ -73,6 +73,16 @@ public class DataService {
                 List<Product> searchTehnicalDent = TehnicalDent.searchTehnicalDent(input);
                 products.addAll(generateProducts(input, searchTehnicalDent));
             }
+
+            if (activeProviders.contains(Constants.NASTIMED)) {
+                List<Product> searchNastimed = NastimedEngine.searchNastimed(input);
+                products.addAll(generateProducts(input, searchNastimed));
+            }
+
+            if (activeProviders.contains(Constants.PLURIFARMDENT)) {
+                List<Product> searchPlurifarm = PlurifarmEngine.searchPlurifarm(input);
+                products.addAll(generateProducts(input, searchPlurifarm));
+            }
         }
 
         return products;

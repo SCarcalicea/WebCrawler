@@ -12,4 +12,6 @@ public class Constants {
     public final static String POKA = "Poka";
     public final static String TERRADENT = "Terradent";
     public final static String TEHNICALDENT = "Tehnicaldent";
+    public final static String NASTIMED = "Nastimed";
+    public final static String PLURIFARMDENT = "Plurifarmdent";
 }

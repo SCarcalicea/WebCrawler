@@ -68,6 +68,11 @@ public class DataService {
                 List<Product> searchTerraDent = TerraEngine.searchTerraDent(input);
                 products.addAll(generateProducts(input, searchTerraDent));
             }
+
+            if (activeProviders.contains(Constants.TEHNICALDENT)) {
+                List<Product> searchTehnicalDent = TehnicalDent.searchTehnicalDent(input);
+                products.addAll(generateProducts(input, searchTehnicalDent));
+            }
         }
 
         return products;

@@ -47,6 +47,7 @@ public class DataSource {
         providers.add(Constants.DDI);
         providers.add(Constants.POKA);
         providers.add(Constants.TERRADENT);
+        providers.add(Constants.TEHNICALDENT);
 
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         Util.sortByPrice(dataModel);

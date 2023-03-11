@@ -63,6 +63,11 @@ public class DataService {
                 List<Product> searchPoka = PokaEngine.searchPoka(input);
                 products.addAll(generateProducts(input, searchPoka));
             }
+
+            if (activeProviders.contains(Constants.TERRADENT)) {
+                List<Product> searchTerraDent = TerraEngine.searchTerraDent(input);
+                products.addAll(generateProducts(input, searchTerraDent));
+            }
         }
 
         return products;

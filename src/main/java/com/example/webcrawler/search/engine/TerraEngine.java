@@ -1,10 +1,12 @@
 package com.example.webcrawler.search.engine;
 
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 
 import java.io.IOException;
-import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,29 +16,25 @@ public class TerraEngine {
 
     public static List<Product> searchTerraDent(String input) throws IOException {
 
-        String urlString = "https://www.terradent.ro/cautare";
-        URL url = new URL("https://www.terradent.ro/cautare");
-        HttpURLConnection con = (HttpURLConnection) url.openConnection();
-        con.setRequestMethod("POST");
+        String transformedInput = Util.replaceSpaceWithPlus(input);
+        String url = "https://www.terradent.ro/cautare?controller=search&s=" + input;
+        Document doc = Jsoup.connect(url).get();
+        Elements links = doc.getElementsByTag("article");
 
-        String POST_PARAMS = "s=" + Util.replaceSpaceWithPlus(input) + "&resultsPerPage=10";
         List<Product> results = new ArrayList<>();
-        if (Util.getResponseCode(con, POST_PARAMS) == HttpURLConnection.HTTP_OK) {
+        if (links.isEmpty()) {
+            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0"));
+        }
 
-            ObjectMapper mapper = new ObjectMapper();
-            // TODO -> Fix this mapping issue
-            // JsonParseException: Unexpected character ('<' (code 60))
-
-//            TerraDentPojo pojoResponse = mapper.readValue(con.getInputStream(), TerraDentPojo.class);
-//            if(pojoResponse.getProducts().size() == 0) {
-//                results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0"));
-//            } else {
-//                for (com.example.webcrawler.json.data.terradent.Product product : pojoResponse.getProducts()) {
-//                    results.add(Util.createProduct(new URL(product.getUrl()), product.getName(), product.getPrice()));
-//                }
-//            }
-        } else {
-            results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0"));
+        for (Element onlineProducts : links) {
+            try {
+                String link = onlineProducts.select("a[href]").first().attributes().get("href");
+                String name = onlineProducts.getElementsByClass("h3 product-title").get(0).select("a[href]").get(0).text();
+                String price = onlineProducts.getElementsByClass("product-price-and-shipping").get(0).getElementsByClass("price").get(0).text();
+                results.add(Util.createProduct(new URL(link), name, price));
+            } catch (Exception e) {
+                continue;
+            }
         }
 
         return results;

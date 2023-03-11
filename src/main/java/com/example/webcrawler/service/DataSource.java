@@ -1,5 +1,6 @@
 package com.example.webcrawler.service;
 
+import com.example.webcrawler.Constants;
 import com.example.webcrawler.export.ExportToExcel;
 import com.example.webcrawler.search.engine.Util;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,7 +14,6 @@ import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.StringTokenizer;
 
@@ -38,14 +38,15 @@ public class DataSource {
     @PostConstruct
     public void init() throws IOException {
         providers = new ArrayList<>();
-        providers.add("Dentotal");
-        providers.add("Dentstore");
-        providers.add("Medidentexim");
-        providers.add("Dentex");
-        providers.add("Sodent");
-        providers.add("Doriotdent");
-        providers.add("DDI");
-        providers.add("Poka");
+        providers.add(Constants.DENTOTAL);
+        providers.add(Constants.DENTSTORE);
+        providers.add(Constants.MEDIDENTEXIM);
+        providers.add(Constants.DENTEX);
+        providers.add(Constants.SODENT);
+        providers.add(Constants.DORITODENT);
+        providers.add(Constants.DDI);
+        providers.add(Constants.POKA);
+        providers.add(Constants.TERRADENT);
 
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         Util.sortByPrice(dataModel);

@@ -1,5 +1,7 @@
 package com.example.webcrawler.service;
 
+import com.example.webcrawler.export.ExportToExcel;
+import com.example.webcrawler.search.engine.Util;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -10,7 +12,10 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.StringTokenizer;
 
 @Component
 @ManagedBean
@@ -22,27 +27,106 @@ public class DataSource {
 
     private String text;
 
+    private String textArea;
+
+    private String fullPath;
+
+    private List<String> providers;
+
+    private String[] selectedProviders;
+
     @PostConstruct
     public void init() throws IOException {
-        dataModel = dataService.getBasicProductList(getText());
+        providers = new ArrayList<>();
+        providers.add("Dentotal");
+        providers.add("Dentstore");
+        providers.add("Medidentexim");
+        providers.add("Dentex");
+        providers.add("Sodent");
+        providers.add("Doriotdent");
+        providers.add("DDI");
+        providers.add("Poka");
+
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
+        Util.sortByPrice(dataModel);
+    }
+
+    public boolean disableSearchFields() {
+        return selectedProviders == null || selectedProviders.length == 0;
+    }
+
+    public boolean disableSearchField() {
+        return (selectedProviders == null || selectedProviders.length == 0)
+                || dataModel.size() > 0;
     }
 
     public void reload() throws IOException {
-        dataModel = dataService.getBasicProductList(getText());
+        if (selectedProviders == null || selectedProviders.length == 0) return;
 
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
+        Util.sortByPrice(dataModel);
+    }
+
+    public void reset() throws IOException {
+        dataModel = new ArrayList<>();
+        selectedProviders = new String[]{};
+        textArea = null;
+        text = null;
+        redirect();
+    }
+
+    public void exportToExcel() {
+        ExportToExcel.exportToExcel(dataModel, fullPath);
+    }
+
+    public void exportToExcelMultiple() throws IOException {
+        dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
+        ExportToExcel.exportToExcel(dataModel, fullPath);
+    }
+
+    private static void redirect() throws IOException {
         ExternalContext ec = FacesContext.getCurrentInstance().getExternalContext();
         ec.redirect(((HttpServletRequest) ec.getRequest()).getRequestURI());
     }
 
-    public List<BasicProductDataModel> getDataModel() {
-        return dataModel;
+    private List<String> processInput() {
+
+        List<String> searchFor = new ArrayList<>();
+        if (textArea != null && !textArea.equals("")) {
+            StringTokenizer tokenizer = new StringTokenizer(textArea, System.lineSeparator());
+            while(tokenizer.hasMoreElements()) {
+                searchFor.add(tokenizer.nextToken());
+            }
+        }
+
+        if (text != null && !text.equals("")) {
+            searchFor.add(text);
+        }
+        return searchFor;
     }
 
-    public String getText() {
-        return text;
-    }
+    public List<BasicProductDataModel> getDataModel() { return dataModel; }
+
+    public String getText() { return text; }
 
     public void setText(String text) {
         this.text = text;
     }
+
+    public String getFullPath() { return fullPath; }
+
+    public void setFullPath(String fullPath) { this.fullPath = fullPath; }
+
+    public List<String> getProviders() { return providers; }
+
+    public void setProviders(List<String> providers) { this.providers = providers; }
+
+    public String[] getSelectedProviders() { return selectedProviders; }
+
+    public void setSelectedProviders(String[] selectedProviders) { this.selectedProviders = selectedProviders; }
+
+    public String getTextArea() { return textArea; }
+
+    public void setTextArea(String textArea) { this.textArea = textArea; }
+
 }

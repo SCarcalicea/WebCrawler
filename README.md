@@ -5,8 +5,6 @@ Websites to be added:
 - Complicated:
   - https://www.plurifarmdent.ro/
   - https://www.nastimed.ro/
-  - https://www.tehnicaldent.ro/ (Way to many products)
- 
 
 Already integrated:
 - https://www.dentotal.ro/jolisearch?s=filtek+supreme
@@ -16,8 +14,11 @@ Already integrated:
 - https://www.doriotdent.ro/
 - https://www.dentex.ro/
 - https://www.ddi.ro/
-- https://www.terradent.ro/ (JSON conversion not working)
 - https://www.poka.ro/
+
+TODO:
+- https://www.terradent.ro/
+- https://www.tehnicaldent.ro/
 
 TODO (Ordered by priority):
 - Refactor the files, organize in packages. (DONE)
@@ -25,9 +26,22 @@ TODO (Ordered by priority):
 - Integrate Simple JSON first. (FVP) (DONE) 
 - PHASE II can be started after this step:
   - lowest price with colour for each provider; (DONE)
-  - export to xml;
-  - run in background with input list;
-  - small tweaks to UI.
+  - export to xml; (DONE)
+  - small tweaks to UI; (DONE)
+  - validate export, display message if successful or error; (DONE)
+  - selective search. (DONE)
+
+Make sure that resources are properly closed: (Not Fixed Yet)
+- DentXYZEngine
+- DDIEngine
+- DoritodentEngine
+- JSONGetRequest
+- MediAndDentexEngine
+- PokaEngine
+- SodentEngine
+- TerraEngine
+- Util
+- DataService
 
 Optional stuff:
 - Integrate complicated ones.

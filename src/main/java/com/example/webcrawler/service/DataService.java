@@ -1,42 +1,69 @@
 package com.example.webcrawler.service;
 
+import com.example.webcrawler.Constants;
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
 import com.example.webcrawler.search.engine.*;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.OptionalDouble;
 
 @Service
 public class DataService {
 
-    public List<BasicProductDataModel> getBasicProductList(String input) throws IOException {
+    public List<BasicProductDataModel> getBasicProductList(List<String> searchParams, String[] providers) throws IOException {
 
-        if (input == null || input.equals("")) {
+        List<BasicProductDataModel> products = new ArrayList<>();
+        if (searchParams == null || searchParams.size() == 0 || providers == null || providers.length == 0) {
             return new ArrayList<>();
         }
 
-        List<BasicProductDataModel> products = new ArrayList<>();
 
-        List<Product> searchDentotal = DentXYZEngine.searchDentotal(input);
-        List<Product> searchDentstore = DentXYZEngine.searchDentstore(input);
-        List<Product> searchMedidentexim = MediAndDentexEngine.searchMedidentexim(input);
-        List<Product> searchDentex = MediAndDentexEngine.searchDentex(input);
-        List<Product> searchSodent = SodentEngine.searchSodent(input);
-        List<Product> searchDoriotdent = DoriotdentEngine.searchDoriotdent(input);
-        List<Product> searchDDI = DDIEngine.searchDDI(input);
-        List<Product> searchPoka = PokaEngine.searchPoka(input);
+        for (String input : searchParams) {
+            List<String> activeProviders = Arrays.asList(providers);
+            if (activeProviders.contains(Constants.DENTOTAL)) {
+                List<Product> searchDentotal = DentXYZEngine.searchDentotal(input);
+                products.addAll(generateProducts(input, searchDentotal));
+            }
 
-        products.addAll(generateProducts(input, searchDentotal));
-        products.addAll(generateProducts(input, searchDentstore));
-        products.addAll(generateProducts(input, searchMedidentexim));
-        products.addAll(generateProducts(input, searchDentex));
-        products.addAll(generateProducts(input, searchSodent));
-        products.addAll(generateProducts(input, searchDoriotdent));
-        products.addAll(generateProducts(input, searchDDI));
-        products.addAll(generateProducts(input, searchPoka));
+            if (activeProviders.contains(Constants.DENTSTORE)) {
+                List<Product> searchDentstore = DentXYZEngine.searchDentstore(input);
+                products.addAll(generateProducts(input, searchDentstore));
+            }
+
+            if (activeProviders.contains(Constants.MEDIDENTEXIM)) {
+                List<Product> searchMedidentexim = MediAndDentexEngine.searchMedidentexim(input);
+                products.addAll(generateProducts(input, searchMedidentexim));
+            }
+
+            if (activeProviders.contains(Constants.DENTEX)) {
+                List<Product> searchDentex = MediAndDentexEngine.searchDentex(input);
+                products.addAll(generateProducts(input, searchDentex));
+            }
+
+            if (activeProviders.contains(Constants.SODENT)) {
+                List<Product> searchSodent = SodentEngine.searchSodent(input);
+                products.addAll(generateProducts(input, searchSodent));
+            }
+
+            if (activeProviders.contains(Constants.DORITODENT)) {
+                List<Product> searchDoriotdent = DoriotdentEngine.searchDoriotdent(input);
+                products.addAll(generateProducts(input, searchDoriotdent));
+            }
+
+            if (activeProviders.contains(Constants.DDI)) {
+                List<Product> searchDDI = DDIEngine.searchDDI(input);
+                products.addAll(generateProducts(input, searchDDI));
+            }
+
+            if (activeProviders.contains(Constants.POKA)) {
+                List<Product> searchPoka = PokaEngine.searchPoka(input);
+                products.addAll(generateProducts(input, searchPoka));
+            }
+        }
 
         return products;
     }

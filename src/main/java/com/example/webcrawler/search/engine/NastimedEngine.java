@@ -29,7 +29,9 @@ public class NastimedEngine {
                 String link = onlineProducts.select("a[href]").first().attributes().get("href");
                 String name = onlineProducts.select("a[href]").first().attributes().get("title");
                 String price = onlineProducts.getElementsByClass("prod-price text-lg").get(0).text();
-                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), null));
+                Elements standardPriceEl = onlineProducts.getElementsByClass("prod-price-old text-lg");
+                String standardPrice = standardPriceEl.size() == 0 ? price : standardPriceEl.get(0).text();
+                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), Util.convertRonToLeu(standardPrice)));
             } catch (Exception e) {
                 continue;
             }

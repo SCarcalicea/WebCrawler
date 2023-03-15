@@ -28,7 +28,7 @@ public class PokaEngine {
             results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0", null));
         } else {
             for (Suggestion product : pojoResponse.getSuggestions()) {
-                results.add(Util.createProduct(new URL(baseUrl + product.getUrl()), product.getUrl(), formatPrice(product.getInfo()), null));
+                results.add(Util.createProduct(new URL(baseUrl + product.getUrl()), product.getUrl(), formatPrice(product.getInfo()), formatPrice(product.getInfo())));
             }
         }
         return results;

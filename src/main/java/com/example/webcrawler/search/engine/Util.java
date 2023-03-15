@@ -78,7 +78,9 @@ public class Util {
                 String link = onlineProducts.select("a[href]").first().attributes().get("href");
                 String name = onlineProducts.getElementsByClass("h3 product-title").get(0).select("a[href]").get(0).text();
                 String price = onlineProducts.getElementsByClass("product-price-and-shipping").get(0).getElementsByClass("price").get(0).text();
-                results.add(Util.createProduct(new URL(link), name, price, null));
+                Elements standardPriceTag = onlineProducts.getElementsByClass("product-price-and-shipping").get(0).getElementsByClass("regular-price");
+                String standardPrice = standardPriceTag.size() == 0 ? price : standardPriceTag.get(0).text();
+                results.add(Util.createProduct(new URL(link), name, price, standardPrice));
             } catch (Exception e) {
                 continue;
             }

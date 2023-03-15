@@ -30,7 +30,7 @@ public class SiteaEngine {
                 String link = onlineProducts.select("a[href]").first().attributes().get("href");
                 String name = onlineProducts.getElementsByClass("product_name").get(0).select("a[href]").get(0).text();
                 String price = onlineProducts.getElementsByClass("product_bottom").get(0).getElementsByClass("product_price").text();
-                results.add(Util.createProduct(new URL(domain + link), name, price, null));
+                results.add(Util.createProduct(new URL(domain + link), name, price, price));
             } catch (Exception e) {
                 continue;
             }

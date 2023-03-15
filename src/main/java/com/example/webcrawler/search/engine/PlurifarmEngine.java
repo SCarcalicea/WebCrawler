@@ -29,7 +29,7 @@ public class PlurifarmEngine {
                 String link = onlineProducts.getElementsByClass("product-item-link").first().attributes().get("href");
                 String name = onlineProducts.getElementsByClass("product-item-link").first().text();
                 String price = onlineProducts.getElementsByClass("price").get(0).text();
-                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), null));
+                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), price));
             } catch (Exception e) {
                 continue;
             }

@@ -3,11 +3,12 @@ package com.example.webcrawler.service;
 import com.example.webcrawler.search.engine.Util;
 import lombok.Builder;
 
+import java.io.Serializable;
 import java.text.DecimalFormat;
 
 @SuppressWarnings("ALL")
 @Builder
-public class BasicProductDataModel {
+public class BasicProductDataModel implements Serializable {
 
     private String furnizor;
     private String website;

@@ -50,6 +50,7 @@ public class DataSource {
         providers.add(Constants.TEHNICALDENT);
         providers.add(Constants.NASTIMED);
         providers.add(Constants.PLURIFARMDENT);
+        providers.add(Constants.SITEA);
 
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         Util.sortByPrice(dataModel);

@@ -30,6 +30,10 @@ public class Util {
         return input.replaceAll(" ", "+");
     }
 
+    static String replaceSpaceWithHTMLEncoding(String input) {
+        return input.replaceAll(" ", "%20");
+    }
+
     static int getResponseCode(HttpURLConnection con, String POST_PARAMS) throws IOException {
         con.setDoOutput(true);
         OutputStream os = con.getOutputStream();

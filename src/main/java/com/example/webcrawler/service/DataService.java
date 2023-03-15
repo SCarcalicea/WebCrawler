@@ -83,6 +83,11 @@ public class DataService {
                 List<Product> searchPlurifarm = PlurifarmEngine.searchPlurifarm(input);
                 products.addAll(generateProducts(input, searchPlurifarm));
             }
+
+            if (activeProviders.contains(Constants.SITEA)) {
+                List<Product> searchSiteA = SiteaEngine.searchSitea(input);
+                products.addAll(generateProducts(input, searchSiteA));
+            }
         }
 
         return products;

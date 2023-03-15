@@ -21,7 +21,7 @@ public class PlurifarmEngine {
         Elements links = doc.getElementsByClass("item-inner");
 
         if (links.isEmpty()) {
-            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0", null));
         }
 
         for (Element onlineProducts : links) {
@@ -29,7 +29,7 @@ public class PlurifarmEngine {
                 String link = onlineProducts.getElementsByClass("product-item-link").first().attributes().get("href");
                 String name = onlineProducts.getElementsByClass("product-item-link").first().text();
                 String price = onlineProducts.getElementsByClass("price").get(0).text();
-                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price)));
+                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), null));
             } catch (Exception e) {
                 continue;
             }

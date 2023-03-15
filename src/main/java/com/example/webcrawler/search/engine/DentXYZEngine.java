@@ -38,13 +38,16 @@ public class DentXYZEngine {
             DentPojo result = mapper.readValue(responseStream, DentPojo.class);
 
             if(result.getProducts().size() == 0) {
-                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));
+                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
             } else {
-                results.addAll(result.getProducts());
+                for (Product product : result.getProducts()) {
+                    product.setShowPrice(product.getAdditionalProperties().get("regular_price").toString());
+                    results.add(product);
+                }
                 // TODO - Add information about the price before the discount.
             }
         } catch (Exception e) {
-            results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
         }
 
         return results;

@@ -26,10 +26,10 @@ public class DDIEngine {
 
         List<Product> results = new ArrayList<>();
         if(pojoResponse.getResults().size() == 0) {
-            results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0", null));
         } else {
             for (Result product : pojoResponse.getResults()) {
-                results.add(Util.createProduct(new URL(product.getUrl()), product.getName(), product.getPrice()));
+                results.add(Util.createProduct(new URL(product.getUrl()), product.getName(), product.getSpecial().toString(), product.getPrice()));
             }
         }
         return results;

@@ -35,7 +35,7 @@ public class SodentEngine {
             in.close();
 
             if(response.length() < 10) {
-                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0"));
+                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0", null));
                 return results;
             }
 
@@ -57,11 +57,11 @@ public class SodentEngine {
             for (String html : products) {
                 String result = html.replaceAll("<[^>]*>", "").trim();
                 String[] parts = result.split("\\s{3,}");
-                results.add(Util.createProduct(new URL("https://www.sodent.ro"), parts[parts.length - 2], fixPrice(parts[parts.length - 1])));
+                results.add(Util.createProduct(new URL("https://www.sodent.ro"), parts[parts.length - 2], fixPrice(parts[parts.length - 1]), null));
             }
 
         } else {
-            results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0", null));
         }
 
         return results;

@@ -102,6 +102,8 @@ public class DataService {
                             .website(product.getLink())
                             .denumire(product.getLinkRewrite())
                             .cautare(input)
+                            .pretStandardCuTVA(product.getShowPrice())
+                            .pretStandardFaraTVA(product.getShowPrice())
                             .pretCuTVA(product.getPrice())
                             .pretFaraTVA(product.getPrice())
                             .build()

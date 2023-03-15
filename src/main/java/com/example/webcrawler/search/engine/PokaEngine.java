@@ -25,10 +25,10 @@ public class PokaEngine {
 
         List<Product> results = new ArrayList<>();
         if(pojoResponse.getSuggestions().size() == 0) {
-            results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0", null));
         } else {
             for (Suggestion product : pojoResponse.getSuggestions()) {
-                results.add(Util.createProduct(new URL(baseUrl + product.getUrl()), product.getUrl(), formatPrice(product.getInfo())));
+                results.add(Util.createProduct(new URL(baseUrl + product.getUrl()), product.getUrl(), formatPrice(product.getInfo()), null));
             }
         }
         return results;

@@ -101,13 +101,13 @@ public class MediAndDentexEngine {
                 String result = html.replaceAll("<[^>]*>", "").trim();
                 String[] parts = result.split("\\s{3,}");
                 if (parts[0].contains("%")) {
-                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[3], parts[5]));
+                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[3], parts[5], null));
                 } else {
-                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[2], parts[4]));
+                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[2], parts[4], null));
                 }
             }
         } catch (Exception e) {
-            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0"));
+            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));
         }
         return results;
     }

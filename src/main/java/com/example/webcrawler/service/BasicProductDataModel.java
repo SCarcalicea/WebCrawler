@@ -56,15 +56,15 @@ public class BasicProductDataModel implements Serializable {
         this.pretCuTVA = pretCuTVA;
     }
 
-    public String getPretStandardCuTVA() { return pretStandardCuTVA; }
+    public String getPretStandardCuTVA() { return formatPrice(pretStandardCuTVA); }
 
     public void setPretStandardCuTVA(String pretStandardCuTVA) { this.pretStandardCuTVA = pretStandardCuTVA; }
 
-    public String getPretStandardFaraTVA() { return pretStandardFaraTVA; }
+    public String getPretStandardFaraTVA() { return replaceDotIfNeeded(substractTVA(pretStandardFaraTVA)); }
 
     public void setPretStandardFaraTVA(String pretStandardFaraTVA) { this.pretStandardFaraTVA = pretStandardFaraTVA; }
 
-    public String getPretFaraTVA() { return substractTVA(pretFaraTVA).replace(".", ","); }
+    public String getPretFaraTVA() { return replaceDotIfNeeded(substractTVA(pretFaraTVA)); }
 
     public void setPretFaraTVA(String pretFaraTVA) { this.pretFaraTVA = pretFaraTVA; }
 
@@ -73,6 +73,9 @@ public class BasicProductDataModel implements Serializable {
     public void setCheapest(boolean cheapest) { this.cheapest = cheapest; }
 
     private String formatPrice(String price) {
+        if (price == null) {
+            return price;
+        }
         if (price.contains("lei")) {
             return price.substring(0, price.indexOf("lei")).trim();
         }
@@ -82,7 +85,15 @@ public class BasicProductDataModel implements Serializable {
         return price;
     }
 
+    private String replaceDotIfNeeded(String price) {
+        if (price != null && price.contains(".")) {
+            return price.replace(".", ",");
+        }
+        return price;
+    }
+
     private String substractTVA(String price) {
+        if(price == null) return null;
         double priceVal = Double.parseDouble(Util.validatePrice(formatPrice(price)));
         DecimalFormat numberFormatter = new DecimalFormat("#.00");
         return String.valueOf(numberFormatter.format(priceVal * 0.81));

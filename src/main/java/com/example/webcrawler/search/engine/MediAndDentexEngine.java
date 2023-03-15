@@ -1,6 +1,10 @@
 package com.example.webcrawler.search.engine;
 
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 
 import java.io.*;
 import java.net.HttpURLConnection;
@@ -47,10 +51,11 @@ public class MediAndDentexEngine {
     public static List<Product> searchMedidenteximAndDentex(Map.Entry<String, List<String>> entry) throws IOException {
 
         List<Product> results = new ArrayList<>();
+        String domain = entry.getKey().substring(0, entry.getKey().indexOf("/tools") + 1);
         URL url = new URL(entry.getKey());
         try {
             URLConnection con = url.openConnection();
-            HttpURLConnection http = (HttpURLConnection)con;
+            HttpURLConnection http = (HttpURLConnection) con;
             http.setRequestMethod("POST"); // PUT is another valid option
             http.setDoOutput(true);
 
@@ -61,7 +66,7 @@ public class MediAndDentexEngine {
             http.setFixedLengthStreamingMode(length);
             http.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             http.connect();
-            try(OutputStream os = http.getOutputStream()) {
+            try (OutputStream os = http.getOutputStream()) {
                 os.write(out);
             }
 
@@ -74,7 +79,7 @@ public class MediAndDentexEngine {
             }
 
             String codedUrlResponse = urlResponse.toString();
-            codedUrlResponse = codedUrlResponse.substring(6, codedUrlResponse.length()-2);
+            codedUrlResponse = codedUrlResponse.substring(6, codedUrlResponse.length() - 2);
             codedUrlResponse = codedUrlResponse.replace("\\r\\n", "");
             Properties properties = new Properties();
             StringReader stringReader = new StringReader("decoded= " + codedUrlResponse);
@@ -82,33 +87,48 @@ public class MediAndDentexEngine {
 
             String decodedHTML = properties.getProperty("decoded");
 
-            decodedHTML = decodedHTML.substring(decodedHTML.indexOf("<div class=\"__e __e1\">") + 22);
-            decodedHTML = decodedHTML.substring(decodedHTML.indexOf("<div class=\"__e __e1\">"));
-            decodedHTML = decodedHTML.substring(0, decodedHTML.indexOf("<div class=\"search_popup_side\">"));
+            Document initialSearchResults = Jsoup.parse(decodedHTML);
+            Elements prodLinks = initialSearchResults.select("a[href]");
 
-            List<String> products = new ArrayList<>();
-            try {
-                for (int i = 1; i < 100; i++) {
-                    products.add(decodedHTML.substring(0, decodedHTML.indexOf("<div class=\"__e __e" + i  + "\">")));
-                    decodedHTML = decodedHTML.substring(decodedHTML.indexOf("<div class=\"__e __e" + i  + "\">"));
-                }
-            } catch (Exception e) {
-                products.add(decodedHTML);
-                products.remove(0);
+            if (prodLinks.isEmpty()) {
+                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
             }
 
-            for (String html : products) {
-                String result = html.replaceAll("<[^>]*>", "").trim();
-                String[] parts = result.split("\\s{3,}");
-                if (parts[0].contains("%")) {
-                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[3], parts[5], null));
-                } else {
-                    results.add(Util.createProduct(new URL(entry.getValue().get(1)), parts[2], parts[4], null));
+            for (Element element : prodLinks) {
+                String productLink = element.attributes().get("href");
+                if (!productLink.contains("www.")) {
+                    productLink = domain + productLink;
                 }
+                Document doc = Jsoup.connect(productLink).get();
+
+
+                String link = domain + element.attributes().get("href");
+                String name = doc.select("h1").text();
+                String nameVariant = doc.select("h1").get(0).getElementsByClass("variant_name").text();
+                Elements divs = doc.select("div.__i").select("span");
+                List<Element> priceDiv = new ArrayList<>();
+                for (Element divEl : divs) {
+                    if (divEl.hasClass("money_expanded")) {
+                        priceDiv.add(divEl);
+                    }
+                }
+
+                if (priceDiv.size() < 1) {
+                    continue;
+                }
+
+                String price = priceDiv.get(1).text();
+                String standardPrice = priceDiv.get(0).text();
+                results.add(Util.createProduct(new URL(link), name + " | " + nameVariant, price.contains("0,00") ? standardPrice : price, standardPrice));
             }
         } catch (Exception e) {
             results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));
         }
+
+        if (results.isEmpty()) {
+            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));
+        }
+
         return results;
     }
 

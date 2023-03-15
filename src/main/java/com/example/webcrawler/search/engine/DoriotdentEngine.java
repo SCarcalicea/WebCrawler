@@ -49,8 +49,13 @@ public class DoriotdentEngine {
                 Elements prices = productPage.select("bdi");
                 if (prices.first() != null) {
                     String name = link.text();
-                    String price = productPage.select("bdi").first().text();
-                    results.add(Util.createProduct(new URL(link.attr("abs:href")), name, price, null));
+                    Elements bdiElements = productPage.select("bdi");
+                    String price = bdiElements.first().text();
+                    String standardPrice = null;
+                    if (bdiElements.size() > 1) {
+                        standardPrice = bdiElements.get(1).text();
+                    }
+                    results.add(Util.createProduct(new URL(link.attr("abs:href")), name, price, standardPrice));
                 }
             }
         }

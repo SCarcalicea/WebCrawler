@@ -29,7 +29,8 @@ public class DDIEngine {
             results.add(Util.createProduct(new URL(urlString), "Nu s-au gasit produse!!!", "0,0", null));
         } else {
             for (Result product : pojoResponse.getResults()) {
-                results.add(Util.createProduct(new URL(product.getUrl()), product.getName(), product.getSpecial().toString(), product.getPrice()));
+                Object special = product.getSpecial();
+                results.add(Util.createProduct(new URL(product.getUrl()), product.getName(), special == null ? product.getPrice() : special.toString(), product.getPrice()));
             }
         }
         return results;

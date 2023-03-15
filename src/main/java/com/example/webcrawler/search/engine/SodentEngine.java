@@ -1,6 +1,10 @@
 package com.example.webcrawler.search.engine;
 
 import com.example.webcrawler.json.data.dentotal.dentstore.Product;
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.nodes.Element;
+import org.jsoup.select.Elements;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -18,6 +22,7 @@ public class SodentEngine {
 
         List<Product> results = new ArrayList<>();
         String transformedInput = Util.replaceSpaceWithPlus(input);
+        String domain = "https://www.sodent.ro";
         URL url = new URL("https://www.sodent.ro/autosuggest.php");
         HttpURLConnection con = (HttpURLConnection) url.openConnection();
         con.setRequestMethod("POST");
@@ -39,29 +44,28 @@ public class SodentEngine {
                 return results;
             }
 
-            List<String> products = new ArrayList<>();
             String decodedHTML = response.toString();
-            try {
-                for (int i = 0; i < 100; i++) {
-                    int firstPosition = decodedHTML.indexOf("<li");
-                    int lastPosition  = decodedHTML.indexOf("<li", firstPosition + 3);
+            Document searchResults = Jsoup.parse(decodedHTML);
+            Elements links = searchResults.select("a[href]");
+            if(links.isEmpty()) {
+                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", null));
+            }
 
-                    String htmlProduct = decodedHTML.substring(firstPosition, lastPosition);
-                    products.add(htmlProduct);
-                    decodedHTML = decodedHTML.substring(lastPosition);
+            for (Element link : links) {
+                Document productPage = Jsoup.connect(domain + link.attr("href")).get();
+                String name = link.attr("title");
+                String pretStandard = productPage.getElementsByClass("coloana2-produs").get(0).getElementsByClass("pretv").text();
+                String pret = productPage.getElementsByClass("coloana2-produs").get(0).getElementsByClass("preti").text();
+                if (pretStandard != null && pretStandard.isEmpty()) {
+                    pretStandard = pret;
                 }
-            } catch (Exception e) {
-                products.add(decodedHTML);
+                if (name.isEmpty()) {
+                    continue;
+                }
+                results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
             }
-
-            for (String html : products) {
-                String result = html.replaceAll("<[^>]*>", "").trim();
-                String[] parts = result.split("\\s{3,}");
-                results.add(Util.createProduct(new URL("https://www.sodent.ro"), parts[parts.length - 2], fixPrice(parts[parts.length - 1]), fixPrice(parts[parts.length - 1])));
-            }
-
         } else {
-            results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", null));
         }
 
         return results;

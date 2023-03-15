@@ -30,8 +30,8 @@ public class ExportToExcel {
             sheet.autoSizeColumn(3, true);
             sheet.autoSizeColumn(4, true);
             sheet.autoSizeColumn(5, true);
-            sheet.autoSizeColumn(6, true);
-            sheet.autoSizeColumn(7, true);
+            sheet.autoSizeColumn(6, false);
+            sheet.autoSizeColumn(7, false);
 
             if (fullPath == null || fullPath.isEmpty()) {
                 fullPath = "temp.xlsx";
@@ -72,35 +72,35 @@ public class ExportToExcel {
         headerStyle.setFont(font);
 
         Cell headerCell = header.createCell(0);
-        headerCell.setCellValue("Nume furnizor");
+        headerCell.setCellValue("Nume cautare");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(1);
-        headerCell.setCellValue("Website");
+        headerCell.setCellValue("Furnizor");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(2);
-        headerCell.setCellValue("Denumire produs");
+        headerCell.setCellValue("Pret");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(3);
-        headerCell.setCellValue("Nume scurt cautare");
+        headerCell.setCellValue("Pret - TVA");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(4);
-        headerCell.setCellValue("Pret standard cu TVA");
+        headerCell.setCellValue("Pret S.");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(5);
-        headerCell.setCellValue("Pret standard fara TVA");
+        headerCell.setCellValue("Pret S. - TVA");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(6);
-        headerCell.setCellValue("Pret cu TVA");
+        headerCell.setCellValue("Denumire produs");
         headerCell.setCellStyle(headerStyle);
 
         headerCell = header.createCell(7);
-        headerCell.setCellValue("Pret fara TVA");
+        headerCell.setCellValue("Website");
         headerCell.setCellStyle(headerStyle);
     }
 
@@ -111,19 +111,19 @@ public class ExportToExcel {
 
         Row row = sheet.createRow(rowNumber);
         Cell cell = row.createCell(0);
-        cell.setCellValue(finalProducts.getFurnizor());
+        cell.setCellValue(finalProducts.getCautare());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(1);
-        cell.setCellValue(finalProducts.getWebsite());
+        cell.setCellValue(finalProducts.getFurnizor());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(2);
-        cell.setCellValue(finalProducts.getDenumire());
+        cell.setCellValue(finalProducts.getPretCuTVA());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(3);
-        cell.setCellValue(finalProducts.getCautare());
+        cell.setCellValue(finalProducts.getPretFaraTVA());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(4);
@@ -135,11 +135,11 @@ public class ExportToExcel {
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(6);
-        cell.setCellValue(finalProducts.getPretCuTVA());
+        cell.setCellValue(finalProducts.getDenumire());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
 
         cell = row.createCell(7);
-        cell.setCellValue(finalProducts.getPretFaraTVA());
+        cell.setCellValue(finalProducts.getWebsite());
         updateCellStyle(workbook, cell, finalProducts.isCheapest());
     }
 

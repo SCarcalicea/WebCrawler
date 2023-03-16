@@ -60,7 +60,7 @@ public class SodentEngine {
                     pretStandard = pret;
                 }
                 if (name.isEmpty()) {
-                    continue;
+                    name = link.text();
                 }
                 results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
             }

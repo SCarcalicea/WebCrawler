@@ -1,11 +1,6 @@
 # WebCrawler
 Application which makes a price table with data from multiple websites. Easy way to find the cheapest price
 
-Websites to be added:
-- Complicated:
-  - https://www.plurifarmdent.ro/
-  - https://www.nastimed.ro/
-
 Already integrated:
 - https://www.dentotal.ro/jolisearch?s=filtek+supreme
 - https://medidentexim.ro/filtek-supreme-flow-refill-compozit-fotopolimerizabil-3m
@@ -17,6 +12,9 @@ Already integrated:
 - https://www.poka.ro/
 - https://www.terradent.ro/
 - https://www.tehnicaldent.ro/
+- https://www.plurifarmdent.ro/
+- https://www.nastimed.ro/
+- www.sitea.ro
 
 TODO (Ordered by priority):
 - Refactor the files, organize in packages. (DONE)
@@ -29,7 +27,7 @@ TODO (Ordered by priority):
   - validate export, display message if successful or error; (DONE)
   - selective search. (DONE)
 
-Make sure that resources are properly closed: (Not Fixed Yet)
+Make sure that resources are properly closed: (Not Fixed Yet - It does not seem to produce a memory leak for now)
 - DentXYZEngine
 - DDIEngine
 - DoritodentEngine
@@ -41,7 +39,7 @@ Make sure that resources are properly closed: (Not Fixed Yet)
 - Util
 - DataService
 
-Optional stuff:
+Optional stuff: (Mostly Done)
 - Integrate complicated ones.
 - Add information about the price before the discount. If possible.
 - Show summary table using: https://www.primefaces.org/showcase-v8/ui/data/datatable/expansion.xhtml
@@ -49,3 +47,11 @@ Optional stuff:
 - Add sorting to table: 
   1. https://www.primefaces.org/showcase-v8/ui/data/datatable/sort.xhtml 
   2. DataService -> Sort the result before sending it to the UI.
+
+Bugs:
+- Medidentexim does not return anything for "manusi" (DONE)
+- Sodent does not return the correct number of products for "manusi" (DONE)
+
+Manual and performance testing done, no bugs found and there are not memory leaks.
+
+PRODUCT COMPLETE!!!

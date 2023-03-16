@@ -102,7 +102,8 @@ public class MediAndDentexEngine {
                 Document doc = Jsoup.connect(productLink).get();
 
 
-                String link = domain + element.attributes().get("href");
+                String link = element.attributes().get("href");
+                String finalLink = link.contains("www.") ? link : domain + link;
                 String name = doc.select("h1").text();
                 String nameVariant = doc.select("h1").get(0).getElementsByClass("variant_name").text();
                 Elements divs = doc.select("div.__i").select("span");
@@ -117,9 +118,13 @@ public class MediAndDentexEngine {
                     continue;
                 }
 
-                String price = priceDiv.get(1).text();
+                String price = "0,00";
+                if (priceDiv.size() > 1) {
+                    price = priceDiv.get(1).text();
+                }
+
                 String standardPrice = priceDiv.get(0).text();
-                results.add(Util.createProduct(new URL(link), name + " | " + nameVariant, price.contains("0,00") ? standardPrice : price, standardPrice));
+                results.add(Util.createProduct(new URL(finalLink), name + " | " + nameVariant, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice));
             }
         } catch (Exception e) {
             results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));

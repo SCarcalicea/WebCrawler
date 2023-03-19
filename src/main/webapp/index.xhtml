@@ -114,7 +114,7 @@
                          currentPageReportTemplate="{startRecord}-{endRecord} of {totalRecords} records"
                          rowsPerPageTemplate="15,30,50">
 
-                <p:column filterBy="#{product.furnizor}" headerText="Nume scurt furnizor">
+                <p:column filterBy="#{product.furnizor}" filterMatchMode="contains" headerText="Nume scurt furnizor">
                     <h:outputText value="#{product.furnizor}" />
                 </p:column>
 
@@ -122,11 +122,11 @@
                     <a href="#{product.website}">"#{product.denumire}"</a>
                 </p:column>
 
-                <p:column headerText="Denumire produs">
+                <p:column filterBy="#{product.denumire}" filterMatchMode="contains" headerText="Denumire produs">
                     <h:outputText value="#{product.denumire}" />
                 </p:column>
 
-                <p:column filterBy="#{product.cautare}" headerText="Nume scurt cautare">
+                <p:column filterBy="#{product.cautare}" filterMatchMode="contains" headerText="Nume scurt cautare">
                     <h:outputText value="#{product.cautare}" />
                 </p:column>
 

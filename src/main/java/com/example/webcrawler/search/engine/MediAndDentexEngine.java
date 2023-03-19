@@ -91,7 +91,7 @@ public class MediAndDentexEngine {
             Elements prodLinks = initialSearchResults.select("a[href]");
 
             if (prodLinks.isEmpty()) {
-                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
+                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", "0,00"));
             }
 
             for (Element element : prodLinks) {
@@ -119,22 +119,42 @@ public class MediAndDentexEngine {
                 }
 
                 String price = "0,00";
-                if (priceDiv.size() > 1) {
-                    price = priceDiv.get(1).text();
+                String standardPrice = "0,00";
+                for (Element items : priceDiv) {
+                    Element parentOfParent = items.parent().parent();
+
+                    if (parentOfParent.hasClass("price")) {
+                        int size = parentOfParent.children().size();
+                        Element oldPrice = parentOfParent.child(0).child(2);
+                        Element newPrice = size > 1 ? parentOfParent.child(1).child(2) : null;
+
+                        standardPrice = oldPrice.text();
+                        price = newPrice == null ? price : newPrice.text();
+                    }
+
+                    Product product = Util.createProduct(new URL(finalLink), name + " | " + nameVariant, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice);
+                    if (product.getPrice().contains("0,00") && product.getShowPrice().contains("0,00")) {
+                        continue;
+                    }
+                    if (product.getShowPrice() == null) {
+                        continue;
+                    }
+                    results.add(product);
                 }
 
-                String standardPrice = priceDiv.get(0).text();
-                results.add(Util.createProduct(new URL(finalLink), name + " | " + nameVariant, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice));
+                break;  // Do not follow the rest of the links because they are repeating.
             }
         } catch (Exception e) {
-            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,00", "0,00"));
         }
 
         if (results.isEmpty()) {
-            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(entry.getValue().get(1)), "Nu s-au gasit produse!!!", "0,00", "0,00"));
         }
 
-        return results;
+        Set<Product> noDuplicatesBaseOnPrice = new HashSet<>(results);
+
+        return new ArrayList<>(noDuplicatesBaseOnPrice);
     }
 
     private static Map<String, List<String>> generateWebsiteInformation(String input) {

@@ -52,6 +52,8 @@ Bugs:
 - Medidentexim does not return anything for "manusi" (DONE)
 - Sodent does not return the correct number of products for "manusi" (DONE)
 
+Small enhancement for Dentex: search for indurent.
+
 Manual and performance testing done, no bugs found and there are not memory leaks.
 
 PRODUCT COMPLETE!!!

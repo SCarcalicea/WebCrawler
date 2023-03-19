@@ -1330,4 +1330,22 @@ public class Product {
         this.additionalProperties.put(name, value);
     }
 
+    @Override
+    @JsonIgnore
+    public boolean equals(Object other) {
+        if(other instanceof Product)
+        {
+            Product temp = (Product) other;
+            if(this.getPrice().equals(temp.getPrice()) && this.getShowPrice().equals(temp.getShowPrice()))
+                return true;
+        }
+        return false;
+    }
+
+    @Override
+    @JsonIgnore
+    public int hashCode() {
+        return (this.getPrice().hashCode() + this.getShowPrice().hashCode());
+    }
+
 }

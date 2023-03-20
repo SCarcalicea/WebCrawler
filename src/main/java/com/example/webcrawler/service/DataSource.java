@@ -74,7 +74,6 @@ public class DataSource {
 
     public void reset() throws IOException {
         dataModel = new ArrayList<>();
-        selectedProviders = new String[]{};
         textArea = null;
         text = null;
         redirect();

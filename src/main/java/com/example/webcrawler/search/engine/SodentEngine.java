@@ -12,7 +12,9 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class SodentEngine {
 
@@ -40,7 +42,7 @@ public class SodentEngine {
             in.close();
 
             if(response.length() < 10) {
-                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,0", null));
+                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,00", "0,00"));
                 return results;
             }
 
@@ -48,7 +50,7 @@ public class SodentEngine {
             Document searchResults = Jsoup.parse(decodedHTML);
             Elements links = searchResults.select("a[href]");
             if(links.isEmpty()) {
-                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", null));
+                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", "0,00"));
             }
 
             for (Element link : links) {
@@ -65,10 +67,12 @@ public class SodentEngine {
                 results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
             }
         } else {
-            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
         }
 
-        return results;
+        Set<Product> removeDuplicates = new HashSet<>(results);
+
+        return new ArrayList<>(removeDuplicates);
     }
 
     private static String fixPrice(String price) {

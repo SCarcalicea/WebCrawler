@@ -20,7 +20,7 @@ public class SodentEngine {
 
     private SodentEngine(){}
 
-    public static List<Product> searchSodent(String input) throws IOException {
+    public static List<Product> searchSodent(String input, String brandFilter) throws IOException {
 
         List<Product> results = new ArrayList<>();
         String transformedInput = Util.replaceSpaceWithPlus(input);
@@ -64,7 +64,16 @@ public class SodentEngine {
                 if (name.isEmpty()) {
                     name = link.text();
                 }
-                results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
+
+                String brand = productPage.getElementsByClass("coloana2-produs").get(0).getElementsByClass("text").get(0).text();
+                if (brandFilter == null) {
+                    results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
+                    continue;
+                }
+
+                if (brand.contains(brandFilter)) {
+                    results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
+                }
             }
         } else {
             results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));

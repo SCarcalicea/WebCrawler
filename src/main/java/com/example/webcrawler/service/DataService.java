@@ -16,6 +16,8 @@ public class DataService {
 
     public List<BasicProductDataModel> getBasicProductList(List<String> searchParams, String[] providers) throws IOException {
 
+        String sodentFilter = extractSodentFilter(searchParams);
+
         List<BasicProductDataModel> products = new ArrayList<>();
         if (searchParams == null || searchParams.size() == 0 || providers == null || providers.length == 0) {
             return new ArrayList<>();
@@ -45,7 +47,7 @@ public class DataService {
             }
 
             if (activeProviders.contains(Constants.SODENT)) {
-                List<Product> searchSodent = SodentEngine.searchSodent(input);
+                List<Product> searchSodent = SodentEngine.searchSodent(input, sodentFilter);
                 products.addAll(generateProducts(input, searchSodent));
             }
 
@@ -91,6 +93,15 @@ public class DataService {
         }
 
         return products;
+    }
+
+    private static String extractSodentFilter(List<String> searchParams) {
+        String sodentFilter = null;
+        if (!searchParams.isEmpty() && searchParams.get(0).contains("FILTER_")) {
+            sodentFilter = searchParams.get(0).substring(7);
+            searchParams.remove(0);
+        }
+        return sodentFilter;
     }
 
     private static List<BasicProductDataModel> generateProducts(String input, List<Product> onlineProducts) {

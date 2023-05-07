@@ -27,6 +27,8 @@ public class DataSource {
 
     private String text;
 
+    private String sodent_filter;
+
     private String textArea;
 
     private String fullPath;
@@ -76,6 +78,7 @@ public class DataSource {
         dataModel = new ArrayList<>();
         textArea = null;
         text = null;
+        sodent_filter = null;
         redirect();
     }
 
@@ -96,6 +99,11 @@ public class DataSource {
     private List<String> processInput() {
 
         List<String> searchFor = new ArrayList<>();
+
+        if (sodent_filter != null && !sodent_filter.equals("")) {
+            searchFor.add("FILTER_" + sodent_filter);
+        }
+
         if (textArea != null && !textArea.equals("")) {
             StringTokenizer tokenizer = new StringTokenizer(textArea, System.lineSeparator());
             while(tokenizer.hasMoreElements()) {
@@ -116,6 +124,10 @@ public class DataSource {
     public void setText(String text) {
         this.text = text;
     }
+
+    public String getSodent_filter() { return sodent_filter; }
+
+    public void setSodent_filter(String sodent_filter) { this.sodent_filter = sodent_filter; }
 
     public String getFullPath() { return fullPath; }
 

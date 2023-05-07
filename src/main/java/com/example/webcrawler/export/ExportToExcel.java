@@ -146,10 +146,10 @@ public class ExportToExcel {
     private static void updateCellStyle(Workbook workbook, Cell cell, boolean isCheap) {
 
         CellStyle cheapStyle = workbook.createCellStyle();
-        cheapStyle.setFillForegroundColor(IndexedColors.ORANGE.getIndex());
+        cheapStyle.setFillForegroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
         cheapStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
-        cell.setCellStyle(isCheap ? cheapStyle : null);
+        cell.setCellStyle(isCheap ? null : cheapStyle);
     }
 
 

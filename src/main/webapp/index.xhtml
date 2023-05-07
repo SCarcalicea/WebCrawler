@@ -56,6 +56,9 @@
                 <p:outputLabel for="input">Denumire produs cautat:</p:outputLabel>
                 <p:inputText id="input" widgetVar="input" value="#{dataSource.text}" disabled="#{dataSource.disableSearchField()}" />
 
+                <p:outputLabel for="sodent_filter">Filtrare brand:</p:outputLabel>
+                <p:inputText id="sodent_filter" widgetVar="sodent_filter" value="#{dataSource.sodent_filter}"/>
+
             </h:panelGrid>
         </p:panel>
 

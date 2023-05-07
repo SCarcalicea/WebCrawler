@@ -57,3 +57,8 @@ Small enhancement for Dentex: search for indurent.
 Manual and performance testing done, no bugs found and there are not memory leaks.
 
 PRODUCT COMPLETE!!!
+
+#Enhancements:
+- Add filter for Sodent (filter by brand);
+- Change export colour from red to white and from white to yellow (the logic is that all other products besides the cheapest are displayed with a light yellow and the rest are displayed in a normal way with white background);
+- Refactor he export of the excel file (output will be using a different format).

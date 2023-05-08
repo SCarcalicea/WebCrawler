@@ -1,5 +1,8 @@
 package com.example.webcrawler;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class Constants {
 
     public final static String DENTOTAL = "Dentotal";
@@ -15,4 +18,22 @@ public class Constants {
     public final static String NASTIMED = "Nastimed";
     public final static String PLURIFARMDENT = "Plurifarmdent";
     public final static String SITEA = "SiteA";
+
+    public static List<String> getAllProviders() {
+        return Arrays.asList(
+                SODENT,
+                DENTSTORE,
+                TERRADENT,
+                DDI,
+                MEDIDENTEXIM,
+                POKA,
+                DENTOTAL,
+                DORITODENT,
+                TEHNICALDENT,
+                DENTEX,
+                PLURIFARMDENT,
+                SITEA,
+                NASTIMED
+        );
+    }
 }

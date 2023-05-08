@@ -1,6 +1,7 @@
 package com.example.webcrawler.service;
 
 import com.example.webcrawler.Constants;
+import com.example.webcrawler.export.ExcelExporterLongRow;
 import com.example.webcrawler.export.ExportToExcel;
 import com.example.webcrawler.search.engine.Util;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,12 +84,12 @@ public class DataSource {
     }
 
     public void exportToExcel() {
-        ExportToExcel.exportToExcel(dataModel, fullPath);
+        ExcelExporterLongRow.exportToExcel(dataModel, fullPath);
     }
 
     public void exportToExcelMultiple() throws IOException {
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
-        ExportToExcel.exportToExcel(dataModel, fullPath);
+        ExcelExporterLongRow.exportToExcel(dataModel, fullPath);
     }
 
     private static void redirect() throws IOException {

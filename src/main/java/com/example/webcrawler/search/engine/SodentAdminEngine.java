@@ -12,7 +12,7 @@ public class SodentAdminEngine {
 
     public static String getProductCode(String productName) throws IOException {
 
-        String productCode = null;
+        String productCode = "";
         // Login
         Connection.Response res = Jsoup.connect(Constants.LOGIN_ADMIN)
                 .data(Constants.CONNECTION_DETAILS)
@@ -29,11 +29,21 @@ public class SodentAdminEngine {
                 .get();
 
         if (doc != null) {
-            productCode = doc.getElementsByClass("p15").get(1).text();
-        } else {
-            productCode = "";
-        }
+            try {
+                productCode = doc.getElementsByClass("p15").get(1).text();
+            } catch (Exception e) {
+                try {
+                    String correctedNamig = productName.substring(3, productName.indexOf("</b>"));
+                    doc = Jsoup.connect("https://sodent.ro/Hom3dental-4dminx/produse-stoc.php?cuvant=" + Util.replaceSpaceWithPlus(correctedNamig) + "&pid=&producator=&cod=&publicat=2&promotii=2&Submit=Cauta...&stoc=2")
+                            .cookies(loginCookies)
+                            .get();
 
+                    productCode = doc.getElementsByClass("p15").get(1).text();
+                } catch (Exception ex) {
+                    System.out.println("EROARE: Nu am putut extrage codul de produs pentru produsul:" + productName);
+                }
+            }
+        }
         return productCode;
     }
 }

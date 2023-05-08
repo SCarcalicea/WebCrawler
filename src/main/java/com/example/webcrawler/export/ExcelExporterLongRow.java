@@ -128,7 +128,7 @@ public class ExcelExporterLongRow {
             BasicProductDataModel sodentProductRefference = getProductDataModel("Sodent", finalProducts.get(key)).orElse(null);
 
             headerCell = row.createCell(1);
-            headerCell.setCellValue(sodentProductRefference == null ? "ANONYMOUS" : sodentProductRefference.getDenumire());
+            headerCell.setCellValue(sodentProductRefference == null ? finalProducts.get(key).get(0).getDenumire() : sodentProductRefference.getDenumire());
             headerCell.setCellStyle(style);
 
             int counter = 2;

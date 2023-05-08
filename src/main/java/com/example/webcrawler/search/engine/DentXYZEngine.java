@@ -38,7 +38,7 @@ public class DentXYZEngine {
             DentPojo result = mapper.readValue(responseStream, DentPojo.class);
 
             if(result.getProducts().size() == 0) {
-                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
+                results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null, null));
             } else {
                 for (Product product : result.getProducts()) {
                     product.setShowPrice(product.getAdditionalProperties().get("regular_price").toString());
@@ -47,7 +47,7 @@ public class DentXYZEngine {
                 // TODO - Add information about the price before the discount.
             }
         } catch (Exception e) {
-            results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(url, "Nu s-au gasit produse!!!", "0,0", null, null));
         }
 
         return results;

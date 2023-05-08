@@ -41,7 +41,7 @@ public class DoriotdentEngine {
             Elements links = document.select("a[href]");
 
             if(links.isEmpty()) {
-                results.add(Util.createProduct(new URL("https://www.doriotdent.ro"), "Nu s-au gasit produse!!!", "0,0", null));
+                results.add(Util.createProduct(new URL("https://www.doriotdent.ro"), "Nu s-au gasit produse!!!", "0,0", null, null));
             }
 
             for (Element link : links) {
@@ -55,7 +55,7 @@ public class DoriotdentEngine {
                     if (bdiElements.size() > 1) {
                         standardPrice = bdiElements.get(1).text();
                     }
-                    results.add(Util.createProduct(new URL(link.attr("abs:href")), name, price, standardPrice));
+                    results.add(Util.createProduct(new URL(link.attr("abs:href")), name, price, standardPrice, null));
                 }
             }
         }

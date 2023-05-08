@@ -66,6 +66,7 @@ public class ExcelExporterLongRow {
 
         List<String> providers = Constants.getAllProviders();
         List<String> excellHeaderValues = Arrays.asList("S TVA", "S FTVA", "P TVA", "P FTVA");
+        String sodentColumnHeader = "Cod produs";
 
         Row header = sheet.createRow(0);
 
@@ -94,6 +95,13 @@ public class ExcelExporterLongRow {
             headerCell.setCellStyle(headerStyle);
             counter++;
 
+            if (provider.equals("Sodent")) {
+                headerCell = header.createCell(counter);
+                headerCell.setCellValue(sodentColumnHeader);
+                headerCell.setCellStyle(headerStyle);
+                counter++;
+            }
+
             for (String headers : excellHeaderValues) {
                 headerCell = header.createCell(counter);
                 headerCell.setCellValue(headers);
@@ -117,23 +125,28 @@ public class ExcelExporterLongRow {
             headerCell.setCellValue(key);
             headerCell.setCellStyle(style);
 
+            BasicProductDataModel sodentProductRefference = getProductDataModel("Sodent", finalProducts.get(key)).orElse(null);
+
             headerCell = row.createCell(1);
-            headerCell.setCellValue(finalProducts.get(key).get(0).getDenumire());
+            headerCell.setCellValue(sodentProductRefference == null ? "ANONYMOUS" : sodentProductRefference.getDenumire());
             headerCell.setCellStyle(style);
 
             int counter = 2;
             for (String provider : providers) {
                 List<BasicProductDataModel> products = finalProducts.get(key);
-                Optional<BasicProductDataModel> productDataModel = products.stream()
-                        .filter(basicProductDataModel -> basicProductDataModel.getFurnizor().toLowerCase().contains(provider.toLowerCase()))
-                        .filter(BasicProductDataModel::isCheapest)
-                        .filter(filteredProduct -> !filteredProduct.getPretCuTVA().equals("0,00") && !filteredProduct.getPretStandardCuTVA().equals("0,00"))
-                        .findFirst();
+                Optional<BasicProductDataModel> productDataModel = getProductDataModel(provider, products);
 
                 headerCell = row.createCell(counter);
                 headerCell.setCellValue(provider);
                 headerCell.setCellStyle(style);
                 counter++;
+
+                if (provider.equals("Sodent")) {
+                    headerCell = row.createCell(counter);
+                    headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getCodProdus() : "");
+                    headerCell.setCellStyle(style);
+                    counter++;
+                }
 
                 headerCell = row.createCell(counter);
                 headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getPretStandardCuTVA() : "");
@@ -158,5 +171,14 @@ public class ExcelExporterLongRow {
             rowNumber++;
         }
 
+    }
+
+    private static Optional<BasicProductDataModel> getProductDataModel(String provider, List<BasicProductDataModel> products) {
+        Optional<BasicProductDataModel> productDataModel = products.stream()
+                .filter(basicProductDataModel -> basicProductDataModel.getFurnizor().toLowerCase().contains(provider.toLowerCase()))
+                .filter(BasicProductDataModel::isCheapest)
+                .filter(filteredProduct -> !filteredProduct.getPretCuTVA().equals("0,00") && !filteredProduct.getPretStandardCuTVA().equals("0,00"))
+                .findFirst();
+        return productDataModel;
     }
 }

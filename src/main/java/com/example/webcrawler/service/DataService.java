@@ -117,6 +117,7 @@ public class DataService {
                             .pretStandardFaraTVA(product.getShowPrice())
                             .pretCuTVA(product.getPrice())
                             .pretFaraTVA(product.getPrice())
+                            .codProdus(product.getIdProduct())
                             .build()
             );
         }

@@ -18,6 +18,7 @@ public class BasicProductDataModel implements Serializable {
     private String pretStandardFaraTVA;
     private String pretCuTVA; // Cu TVA
     private String pretFaraTVA;
+    private String codProdus;
     private boolean cheapest;
 
     public String getFurnizor() {
@@ -67,6 +68,9 @@ public class BasicProductDataModel implements Serializable {
     public String getPretFaraTVA() { return replaceDotIfNeeded(substractTVA(pretFaraTVA)); }
 
     public void setPretFaraTVA(String pretFaraTVA) { this.pretFaraTVA = pretFaraTVA; }
+
+    public String getCodProdus() { return codProdus; }
+    public void setCodProdus(String codProdus) { this.codProdus = codProdus; }
 
     public boolean isCheapest() { return cheapest; }
 

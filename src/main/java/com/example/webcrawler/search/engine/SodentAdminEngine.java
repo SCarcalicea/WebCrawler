@@ -41,6 +41,7 @@ public class SodentAdminEngine {
                     productCode = doc.getElementsByClass("p15").get(1).text();
                 } catch (Exception ex) {
                     System.out.println("EROARE: Nu am putut extrage codul de produs pentru produsul:" + productName);
+                    productCode = "";
                 }
             }
         }

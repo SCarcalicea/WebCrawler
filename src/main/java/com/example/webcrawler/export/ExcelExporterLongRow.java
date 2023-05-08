@@ -174,11 +174,16 @@ public class ExcelExporterLongRow {
     }
 
     private static Optional<BasicProductDataModel> getProductDataModel(String provider, List<BasicProductDataModel> products) {
-        Optional<BasicProductDataModel> productDataModel = products.stream()
-                .filter(basicProductDataModel -> basicProductDataModel.getFurnizor().toLowerCase().contains(provider.toLowerCase()))
-                .filter(BasicProductDataModel::isCheapest)
-                .filter(filteredProduct -> !filteredProduct.getPretCuTVA().equals("0,00") && !filteredProduct.getPretStandardCuTVA().equals("0,00"))
-                .findFirst();
+        Optional<BasicProductDataModel> productDataModel = Optional.empty();
+        try {
+            productDataModel = products.stream()
+                    .filter(basicProductDataModel -> basicProductDataModel.getFurnizor().toLowerCase().contains(provider.toLowerCase()))
+                    .filter(BasicProductDataModel::isCheapest)
+                    .filter(filteredProduct -> !filteredProduct.getPretCuTVA().equals("0,00") && !filteredProduct.getPretStandardCuTVA().equals("0,00"))
+                    .findFirst();
+        } catch (Exception ex) {
+            System.out.println("Nu se poate procesa rezultatul pentur provider-ul:" + provider);
+        }
         return productDataModel;
     }
 }

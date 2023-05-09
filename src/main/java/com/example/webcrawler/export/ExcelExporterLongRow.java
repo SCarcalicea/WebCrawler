@@ -148,23 +148,26 @@ public class ExcelExporterLongRow {
                     counter++;
                 }
 
+                BasicProductDataModel currentProduct = productDataModel.orElse(null);
+                double defaultValue = 0.0;
+
                 headerCell = row.createCell(counter);
-                headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getPretStandardCuTVA() : "");
+                headerCell.setCellValue(productDataModel.isPresent() ? getFormattedPrice(currentProduct.getPretStandardCuTVA()) : defaultValue);
                 headerCell.setCellStyle(style);
                 counter++;
 
                 headerCell = row.createCell(counter);
-                headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getPretStandardFaraTVA() : "");
+                headerCell.setCellValue(productDataModel.isPresent() ? getFormattedPrice(currentProduct.getPretStandardFaraTVA()) : defaultValue);
                 headerCell.setCellStyle(style);
                 counter++;
 
                 headerCell = row.createCell(counter);
-                headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getPretCuTVA() : "");
+                headerCell.setCellValue(productDataModel.isPresent() ? getFormattedPrice(currentProduct.getPretCuTVA()) : defaultValue);
                 headerCell.setCellStyle(style);
                 counter++;
 
                 headerCell = row.createCell(counter);
-                headerCell.setCellValue(productDataModel.isPresent() ? productDataModel.get().getPretFaraTVA() : "");
+                headerCell.setCellValue(productDataModel.isPresent() ? getFormattedPrice(currentProduct.getPretFaraTVA()) : defaultValue);
                 headerCell.setCellStyle(style);
                 counter++;
             }
@@ -185,5 +188,28 @@ public class ExcelExporterLongRow {
             System.out.println("Nu se poate procesa rezultatul pentur provider-ul:" + provider);
         }
         return productDataModel;
+    }
+
+    private static double getFormattedPrice(String price) {
+
+        price = price.trim();
+        if (price.startsWith(",")) {
+            price = 0 + price;
+        }
+
+        if (price.contains(",")) {
+            price = price.replace(",", ".");
+        }
+
+        if (price.contains(" ")) {
+            price = price.replace(" ", "");
+        }
+
+        try {
+            return Double.parseDouble(price);
+        } catch (Exception ex) {
+            System.out.println("Nu se poate corecta pretul: " + price);
+            return 0.0;
+        }
     }
 }

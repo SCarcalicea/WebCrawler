@@ -67,5 +67,7 @@ PRODUCT COMPLETE!!!
 - Change export colour from red to white and from white to yellow (the logic is that all other products besides the cheapest are displayed with a light yellow and the rest are displayed in a normal way with white background);
 - Refactor the export of the Excel file (output will be using a different format).
 
-Future work (WAITING FOR WEBSITE IMPLEMENTATION)
+Future work 
 - Add information for Sodent about "Cod produs" (Implement when the information will be available)
+
+FEATURE COMPLETE AND DELIVERED!!!

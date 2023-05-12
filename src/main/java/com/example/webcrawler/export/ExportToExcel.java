@@ -34,11 +34,11 @@ public class ExportToExcel {
             sheet.autoSizeColumn(7, false);
 
             if (fullPath == null || fullPath.isEmpty()) {
-                fullPath = "temp.xlsx";
+                fullPath = "rezultat_neprocesat.xlsx";
             }
 
             if (!fullPath.endsWith(".xlsx")) {
-                fullPath = fullPath + "\\temp.xlsx";
+                fullPath = fullPath + "\\rezultat_neprocesat.xlsx";
             }
 
             FileOutputStream outputStream = new FileOutputStream(fullPath);

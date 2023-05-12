@@ -38,11 +38,11 @@ public class ExcelExporterLongRow {
             sheet.autoSizeColumn(7, true);
 
             if (fullPath == null || fullPath.isEmpty()) {
-                fullPath = "preturi.xlsx";
+                fullPath = "rezultat_procesat.xlsx";
             }
 
             if (!fullPath.endsWith(".xlsx")) {
-                fullPath = fullPath + "\\preturi.xlsx";
+                fullPath = fullPath + "\\rezultat_procesat.xlsx";
             }
 
             FileOutputStream outputStream = new FileOutputStream(fullPath);

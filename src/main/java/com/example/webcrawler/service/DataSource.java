@@ -87,6 +87,10 @@ public class DataSource {
         ExcelExporterLongRow.exportToExcel(dataModel, fullPath);
     }
 
+    public void exportToExcelRaw() {
+        ExportToExcel.exportToExcel(dataModel, fullPath);
+    }
+
     public void exportToExcelMultiple() throws IOException {
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
         ExcelExporterLongRow.exportToExcel(dataModel, fullPath);

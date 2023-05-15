@@ -71,3 +71,7 @@ Future work
 - Add information for Sodent about "Cod produs" (Implement when the information will be available)
 
 FEATURE COMPLETE AND DELIVERED!!!
+
+DEPLOY DETAILS:
+Deliverable is the war file and the folder with logo.png which is called images. 
+The folder 'images' must be in the same directory as the war file for it to work properly.

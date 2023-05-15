@@ -8,7 +8,6 @@ import javax.annotation.PostConstruct;
 import javax.faces.bean.ManagedBean;
 import javax.faces.bean.ViewScoped;
 import javax.imageio.ImageIO;
-import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -29,9 +28,12 @@ public class ImageViewer {
                     .stream(() -> {
                         try {
                             String imagePath = System.getProperty("user.dir") + "/images/logo.png";
+                            System.out.println(imagePath);
                             File imageFile = new File(imagePath);
                             if (imageFile.canRead()) {
                                 System.out.println("Can read file");
+                            } else {
+                                System.out.println("Cannot read file");
                             }
                             BufferedImage bufferedImg = ImageIO.read(imageFile);
                             ByteArrayOutputStream os = new ByteArrayOutputStream();

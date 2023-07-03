@@ -100,7 +100,7 @@ public class BasicProductDataModel implements Serializable {
         if(price == null) return null;
         double priceVal = Double.parseDouble(Util.validatePrice(formatPrice(price)));
         DecimalFormat numberFormatter = new DecimalFormat("#.00");
-        return String.valueOf(numberFormatter.format(priceVal * 0.81));
+        return String.valueOf(numberFormatter.format(priceVal / 1.19));
     }
 
     private String formatLink(String input) {

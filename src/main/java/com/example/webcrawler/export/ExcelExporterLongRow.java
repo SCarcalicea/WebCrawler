@@ -192,11 +192,13 @@ public class ExcelExporterLongRow {
 
     private static double getFormattedPrice(String price) {
 
+        String initialPrice = price;
         price = price.trim();
         if (price.startsWith(",")) {
             price = 0 + price;
         }
 
+        String tempPrice = price;
         if (price.contains(",")) {
             price = price.replace(",", ".");
         }
@@ -208,7 +210,20 @@ public class ExcelExporterLongRow {
         try {
             return Double.parseDouble(price);
         } catch (Exception ex) {
-            System.out.println("Nu se poate corecta pretul: " + price);
+
+            if (ex.getMessage().equals("multiple points")) {
+                try {
+                    tempPrice = tempPrice.replace(".", "")
+                            .replace(",", ".");
+
+                    return Double.parseDouble(tempPrice);
+                } catch (Exception e) {
+                    System.out.println("Nu se poate corecta pretul! Pret initial: " + initialPrice + "| Pret corectat: " + tempPrice);
+                    return 0.0;
+                }
+            }
+
+            System.out.println("Nu se poate corecta pretul! Pret initial: " + initialPrice + "| Pret corectat: " + price);
             return 0.0;
         }
     }

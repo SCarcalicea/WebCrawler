@@ -43,7 +43,7 @@ public class MediAndDentexEngine {
             Document initialSearchResults = Jsoup.connect(websiteLink).get();
             Elements divs = initialSearchResults.select("div.compare-box").parents().get(0).child(1).children();
             if (divs.isEmpty()) {
-                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
             }
 
             for (Element divEl : divs) {
@@ -59,7 +59,7 @@ public class MediAndDentexEngine {
                         String standardPrice = price;
                         String link = divEl.select("a[href]").get(0).attr("href");
 
-                        Product product = Util.createProduct(new URL(domain + link), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice);
+                        Product product = Util.createProduct(new URL(domain + link), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice, null);
                         results.add(product);
                     }
                     break;
@@ -74,12 +74,12 @@ public class MediAndDentexEngine {
                 String price = priceDiv.get(0).children().select("div.new_price").select("span.money_expanded").text();
                 String standardPrice = priceDiv.get(0).children().select("div.old_price_pre").select("span.money_expanded").text();
 
-                Product product = Util.createProduct(new URL(domain + link), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice);
+                Product product = Util.createProduct(new URL(domain + link), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice, null);
                 results.add(product);
             }
         } catch (Exception e) {
             results.clear();
-            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
         }
     }
 
@@ -88,7 +88,7 @@ public class MediAndDentexEngine {
             Document initialSearchResults = Jsoup.connect(websiteLink).get();
             Elements divs = initialSearchResults.select("div.compare-box").parents().get(0).child(1).child(0).children();
             if (divs.isEmpty()) {
-                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
             }
 
             for (Element divEl : divs) {
@@ -100,7 +100,7 @@ public class MediAndDentexEngine {
                     String price = divs.select("div.new_price").select("span.money_expanded").text();
                     String standardPrice = price;
 
-                    Product product = Util.createProduct(new URL(websiteLink), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice);
+                    Product product = Util.createProduct(new URL(websiteLink), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice, null);
                     results.add(product);
                     break;
                 }
@@ -113,12 +113,12 @@ public class MediAndDentexEngine {
                 String price = priceDIV.text();
                 String standardPrice = standardPrceDIV.text();
 
-                Product product = Util.createProduct(new URL(domain + productLink), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice);
+                Product product = Util.createProduct(new URL(domain + productLink), name, price.contains("0,00") ? standardPrice : price, standardPrice.contains("0,00") ? price : standardPrice, null);
                 results.add(product);
             }
         } catch (Exception e) {
             results.clear();
-            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
         }
     }
 

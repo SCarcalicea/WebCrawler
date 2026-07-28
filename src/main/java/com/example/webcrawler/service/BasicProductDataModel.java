@@ -18,6 +18,7 @@ public class BasicProductDataModel implements Serializable {
     private String pretStandardFaraTVA;
     private String pretCuTVA; // Cu TVA
     private String pretFaraTVA;
+    private String codProdus;
     private boolean cheapest;
 
     public String getFurnizor() {
@@ -68,6 +69,9 @@ public class BasicProductDataModel implements Serializable {
 
     public void setPretFaraTVA(String pretFaraTVA) { this.pretFaraTVA = pretFaraTVA; }
 
+    public String getCodProdus() { return codProdus; }
+    public void setCodProdus(String codProdus) { this.codProdus = codProdus; }
+
     public boolean isCheapest() { return cheapest; }
 
     public void setCheapest(boolean cheapest) { this.cheapest = cheapest; }
@@ -96,7 +100,7 @@ public class BasicProductDataModel implements Serializable {
         if(price == null) return null;
         double priceVal = Double.parseDouble(Util.validatePrice(formatPrice(price)));
         DecimalFormat numberFormatter = new DecimalFormat("#.00");
-        return String.valueOf(numberFormatter.format(priceVal * 0.81));
+        return String.valueOf(numberFormatter.format(priceVal / 1.19));
     }
 
     private String formatLink(String input) {

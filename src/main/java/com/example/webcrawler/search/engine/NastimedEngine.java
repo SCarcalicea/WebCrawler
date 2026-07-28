@@ -21,7 +21,7 @@ public class NastimedEngine {
         Elements links = doc.getElementsByClass("prod-box");
 
         if (links.isEmpty()) {
-            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0", null, null));
         }
 
         for (Element onlineProducts : links) {
@@ -31,7 +31,7 @@ public class NastimedEngine {
                 String price = onlineProducts.getElementsByClass("prod-price text-lg").get(0).text();
                 Elements standardPriceEl = onlineProducts.getElementsByClass("prod-price-old text-lg");
                 String standardPrice = standardPriceEl.size() == 0 ? price : standardPriceEl.get(0).text();
-                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), Util.convertRonToLeu(standardPrice)));
+                results.add(Util.createProduct(new URL(link), name, Util.convertRonToLeu(price), Util.convertRonToLeu(standardPrice), null));
             } catch (Exception e) {
                 continue;
             }

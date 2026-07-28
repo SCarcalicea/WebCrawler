@@ -1,6 +1,7 @@
 package com.example.webcrawler.service;
 
 import com.example.webcrawler.Constants;
+import com.example.webcrawler.export.ExcelExporterLongRow;
 import com.example.webcrawler.export.ExportToExcel;
 import com.example.webcrawler.search.engine.Util;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +27,8 @@ public class DataSource {
     private List<BasicProductDataModel> dataModel;
 
     private String text;
+
+    private String sodent_filter;
 
     private String textArea;
 
@@ -76,16 +79,21 @@ public class DataSource {
         dataModel = new ArrayList<>();
         textArea = null;
         text = null;
+        sodent_filter = null;
         redirect();
     }
 
     public void exportToExcel() {
+        ExcelExporterLongRow.exportToExcel(dataModel, fullPath);
+    }
+
+    public void exportToExcelRaw() {
         ExportToExcel.exportToExcel(dataModel, fullPath);
     }
 
     public void exportToExcelMultiple() throws IOException {
         dataModel = dataService.getBasicProductList(processInput(), selectedProviders);
-        ExportToExcel.exportToExcel(dataModel, fullPath);
+        ExcelExporterLongRow.exportToExcel(dataModel, fullPath);
     }
 
     private static void redirect() throws IOException {
@@ -96,6 +104,11 @@ public class DataSource {
     private List<String> processInput() {
 
         List<String> searchFor = new ArrayList<>();
+
+        if (sodent_filter != null && !sodent_filter.equals("")) {
+            searchFor.add("FILTER_" + sodent_filter);
+        }
+
         if (textArea != null && !textArea.equals("")) {
             StringTokenizer tokenizer = new StringTokenizer(textArea, System.lineSeparator());
             while(tokenizer.hasMoreElements()) {
@@ -116,6 +129,10 @@ public class DataSource {
     public void setText(String text) {
         this.text = text;
     }
+
+    public String getSodent_filter() { return sodent_filter; }
+
+    public void setSodent_filter(String sodent_filter) { this.sodent_filter = sodent_filter; }
 
     public String getFullPath() { return fullPath; }
 

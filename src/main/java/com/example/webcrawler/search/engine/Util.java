@@ -18,12 +18,13 @@ public class Util {
 
     private Util(){}
 
-    static Product createProduct(URL url, String name, String price, String showPrice) {
+    static Product createProduct(URL url, String name, String price, String showPrice, String productCode) {
         Product newProduct = new Product();
         newProduct.setLink(url.toString());
         newProduct.setLinkRewrite(name);
         newProduct.setPrice(price);
         newProduct.setShowPrice(showPrice);
+        newProduct.setIdProduct(productCode);
         return newProduct;
     }
 
@@ -70,7 +71,7 @@ public class Util {
         Elements links = doc.getElementsByTag("article");
 
         if (links.isEmpty()) {
-            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0", null));
+            results.add(Util.createProduct(new URL(url), "Nu s-au gasit produse!!!", "0,0", null, null));
         }
 
         for (Element onlineProducts : links) {
@@ -80,7 +81,7 @@ public class Util {
                 String price = onlineProducts.getElementsByClass("product-price-and-shipping").get(0).getElementsByClass("price").get(0).text();
                 Elements standardPriceTag = onlineProducts.getElementsByClass("product-price-and-shipping").get(0).getElementsByClass("regular-price");
                 String standardPrice = standardPriceTag.size() == 0 ? price : standardPriceTag.get(0).text();
-                results.add(Util.createProduct(new URL(link), name, price, standardPrice));
+                results.add(Util.createProduct(new URL(link), name, price, standardPrice, null));
             } catch (Exception e) {
                 continue;
             }

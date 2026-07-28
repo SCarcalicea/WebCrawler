@@ -20,7 +20,7 @@ public class SodentEngine {
 
     private SodentEngine(){}
 
-    public static List<Product> searchSodent(String input) throws IOException {
+    public static List<Product> searchSodent(String input, String brandFilter) throws IOException {
 
         List<Product> results = new ArrayList<>();
         String transformedInput = Util.replaceSpaceWithPlus(input);
@@ -42,7 +42,7 @@ public class SodentEngine {
             in.close();
 
             if(response.length() < 10) {
-                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+                results.add(Util.createProduct(new URL("https://www.sodent.ro"), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
                 return results;
             }
 
@@ -50,7 +50,7 @@ public class SodentEngine {
             Document searchResults = Jsoup.parse(decodedHTML);
             Elements links = searchResults.select("a[href]");
             if(links.isEmpty()) {
-                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", "0,00"));
+                results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,0", "0,00", null));
             }
 
             for (Element link : links) {
@@ -64,10 +64,20 @@ public class SodentEngine {
                 if (name.isEmpty()) {
                     name = link.text();
                 }
-                results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard))));
+
+                String brand = productPage.getElementsByClass("coloana2-produs").get(0).getElementsByClass("text").get(0).text();
+                String productCode = SodentAdminEngine.getProductCode(name);
+                if (brandFilter == null) {
+                    results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard)), productCode));
+                    continue;
+                }
+
+                if (brand.contains(brandFilter)) {
+                    results.add(Util.createProduct(new URL(domain), name, Util.convertRonToLeu(fixPrice(pret)), Util.convertRonToLeu(fixPrice(pretStandard)), productCode));
+                }
             }
         } else {
-            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00"));
+            results.add(Util.createProduct(new URL(domain), "Nu s-au gasit produse!!!", "0,00", "0,00", null));
         }
 
         Set<Product> removeDuplicates = new HashSet<>(results);

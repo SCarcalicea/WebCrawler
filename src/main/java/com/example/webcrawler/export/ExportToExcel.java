@@ -34,11 +34,11 @@ public class ExportToExcel {
             sheet.autoSizeColumn(7, false);
 
             if (fullPath == null || fullPath.isEmpty()) {
-                fullPath = "temp.xlsx";
+                fullPath = "rezultat_neprocesat.xlsx";
             }
 
             if (!fullPath.endsWith(".xlsx")) {
-                fullPath = fullPath + "\\temp.xlsx";
+                fullPath = fullPath + "\\rezultat_neprocesat.xlsx";
             }
 
             FileOutputStream outputStream = new FileOutputStream(fullPath);
@@ -146,10 +146,10 @@ public class ExportToExcel {
     private static void updateCellStyle(Workbook workbook, Cell cell, boolean isCheap) {
 
         CellStyle cheapStyle = workbook.createCellStyle();
-        cheapStyle.setFillForegroundColor(IndexedColors.ORANGE.getIndex());
+        cheapStyle.setFillForegroundColor(IndexedColors.LIGHT_YELLOW.getIndex());
         cheapStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
-        cell.setCellStyle(isCheap ? cheapStyle : null);
+        cell.setCellStyle(isCheap ? null : cheapStyle);
     }
 
 

@@ -1,5 +1,8 @@
 # WebCrawler
+
 Application which makes a price table with data from multiple websites. Easy way to find the cheapest price
+
+## V1 (master)
 
 Already integrated:
 - https://www.dentotal.ro/jolisearch?s=filtek+supreme
@@ -54,6 +57,21 @@ Bugs:
 
 Small enhancement for Dentex: search for indurent.
 
-Manual and performance testing done, no bugs found and there are not memory leaks.
+Manual and performance testing done, no bugs found and there are no memory leaks.
 
 PRODUCT COMPLETE!!!
+
+## V2 (feature/enhancements)
+
+- Add filter for Sodent (filter by brand);
+- Change export colour from red to white and from white to yellow (the logic is that all other products besides the cheapest are displayed with a light yellow and the rest are displayed in a normal way with white background);
+- Refactor the export of the Excel file (output will be using a different format).
+
+Future work 
+- Add information for Sodent about "Cod produs" (Implement when the information will be available)
+
+FEATURE COMPLETE AND DELIVERED!!!
+
+DEPLOY DETAILS:
+Deliverable is the war file and the folder with logo.png which is called images. 
+The folder 'images' must be in the same directory as the war file for it to work properly.
